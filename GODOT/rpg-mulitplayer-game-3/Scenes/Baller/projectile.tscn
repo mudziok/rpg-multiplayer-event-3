@@ -53,3 +53,4 @@ shape = SubResource("SphereShape3D_yr2qt")
 
 [node name="SFX_ball_weld" type="AudioStreamPlayer" parent="." unique_id=1135774553]
 stream = ExtResource("4_d4467")
+bus = &"SFX"

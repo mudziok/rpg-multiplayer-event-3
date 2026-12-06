@@ -18,6 +18,9 @@ config/icon="res://icon.svg"
 [autoload]
 
 TokenManager="*uid://cuajcsxj3vqn"
+Settings="*res://Scripts/settings.gd"
+ScreenEffects="*res://Scenes/screen_effects.tscn"
+SettingsMenu="*res://UI/settings_menu.tscn"
 
 [input]
 

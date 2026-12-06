@@ -63,3 +63,4 @@ text = "Level: 0"
 
 [node name="SFX_BallThrow" type="AudioStreamPlayer" parent="." unique_id=1362599816]
 stream = ExtResource("4_dewec")
+bus = &"SFX"

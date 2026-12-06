@@ -15,12 +15,12 @@ material_override = ExtResource("1_fklmf")
 mesh = SubResource("BoxMesh_lrk4t")
 
 [node name="Mesh_2" type="MeshInstance3D" parent="." unique_id=1019875988]
-transform = Transform3D(9.333809, 0, -9.333809, 0, 1, 0, 9.333809, 0, 9.333809, -2, 0.5, -9)
+transform = Transform3D(9.333809, 0, -9.333809, 0, 1, 0, 9.333809, 0, 9.333809, -2, 0.497, -9)
 material_override = ExtResource("1_fklmf")
 mesh = SubResource("BoxMesh_lrk4t")
 
 [node name="Mesh_3" type="MeshInstance3D" parent="." unique_id=10442225]
-transform = Transform3D(9.333809, 0, -9.333809, 0, 1, 0, 9.333809, 0, 9.333809, 2, 0.5, -9)
+transform = Transform3D(9.333809, 0, -9.333809, 0, 1, 0, 9.333809, 0, 9.333809, 2, 0.494, -9)
 material_override = ExtResource("1_fklmf")
 mesh = SubResource("BoxMesh_lrk4t")
 
@@ -29,11 +29,11 @@ transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 19, 0, 0.5, -9)
 shape = SubResource("BoxShape3D_yhv6d")
 
 [node name="Collision_2" type="CollisionShape3D" parent="." unique_id=1222341328]
-transform = Transform3D(9.333809, 0, -9.333809, 0, 1, 0, 9.333809, 0, 9.333809, -2, 0.5, -9)
+transform = Transform3D(9.333809, 0, -9.333809, 0, 1, 0, 9.333809, 0, 9.333809, -2, 0.497, -9)
 shape = SubResource("BoxShape3D_yhv6d")
 
 [node name="Collision_3" type="CollisionShape3D" parent="." unique_id=1281883446]
-transform = Transform3D(9.333809, 0, -9.333809, 0, 1, 0, 9.333809, 0, 9.333809, 2, 0.5, -9)
+transform = Transform3D(9.333809, 0, -9.333809, 0, 1, 0, 9.333809, 0, 9.333809, 2, 0.494, -9)
 shape = SubResource("BoxShape3D_yhv6d")
 
 [node name="Building_FrontStairs" parent="." unique_id=1822759239 instance=ExtResource("2_ohtlv")]

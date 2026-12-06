@@ -115,3 +115,4 @@ draw_pass_1 = SubResource("BoxMesh_ogsmx")
 
 [node name="SFX_Finish" type="AudioStreamPlayer" parent="." unique_id=1982299610]
 stream = ExtResource("7_3vmem")
+bus = &"SFX"
