@@ -1,6 +1,7 @@
 extends Node
 
 signal tokens_changed(new_amount: int)
+signal lampTokenAwarded
 
 @export_range(0, 1000000, 1) var starting_tokens: int = 5
 
@@ -21,6 +22,11 @@ func add_tokens(amount: int) -> bool:
 	_tokens += amount
 	tokens_changed.emit(_tokens)
 	return true
+
+
+func awardLampToken() -> void:
+	add_tokens(1)
+	lampTokenAwarded.emit()
 
 func try_spend_tokens(amount: int) -> bool:
 	if not can_afford(amount):

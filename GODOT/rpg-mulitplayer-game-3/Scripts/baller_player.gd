@@ -14,7 +14,6 @@ const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
 var gravity:Vector3 = Vector3(0,-12,0)
-var SENSITIVITY:float = 1
 
 var can_shoot:bool = true
 
@@ -27,19 +26,22 @@ var movementInput := {"left": false, "right": false, "up": false, "down": false}
 
 func on_arcade_interact(isPlaying: bool):
 	if isPlaying:
-		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+		MouseCapture.tryCapture()
 	else:
 		for action in movementInput:
 			movementInput[action] = false
 
 func _ready() -> void:
-	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	MouseCapture.tryCapture()
 
 func _input(event: InputEvent) -> void:
+	if MouseCapture.captureOnInput(event):
+		return
 	# obracanie kamery
-	if event is InputEventMouseMotion:
-		head.rotate_y(-event.relative.x * SENSITIVITY * 0.01)
-		camera.rotate_x(-event.relative.y * SENSITIVITY * 0.01)
+	if event is InputEventMouseMotion and MouseCapture.canLook():
+		var sensitivity := Settings.mouseSensitivity * 0.01
+		head.rotate_y(-event.relative.x * sensitivity)
+		camera.rotate_x(-event.relative.y * sensitivity)
 		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-60), deg_to_rad(75))
 	
 	for action in movementInput:
@@ -59,10 +61,7 @@ func _input(event: InputEvent) -> void:
 		find_parent("BallerGame").reload_level()
 	
 	if event.is_action_pressed("clip"):
-		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-		else:
-			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+		MouseCapture.toggle()
 
 func _physics_process(delta: float) -> void:
 	level_ui.text = "Level: " +str(find_parent("BallerGame").get_level())

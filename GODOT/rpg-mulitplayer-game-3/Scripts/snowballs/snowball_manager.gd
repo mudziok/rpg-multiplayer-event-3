@@ -44,11 +44,7 @@ func can_shoot_snowball() -> bool:
 	return snowball_held
 	
 func try_throw_snowball() -> bool:
-	
-	if can_shoot_snowball():
-		print("snow:yeah")
-		snowball_held = false
-		return true
-	else:
-		print("snow:nah")
+	if not can_shoot_snowball():
 		return false
+	snowball_held = false
+	return true

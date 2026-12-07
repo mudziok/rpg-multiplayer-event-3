@@ -3,7 +3,10 @@ extends CanvasLayer
 enum Page { MAIN, AUDIO, VIDEO, SHADERS }
 
 const AUDIO_TEXT_COLOR := Color(0.9, 0.87, 0.8)
+const MENU_WIDTH := 380.0
+const SHADERS_MENU_WIDTH := 760.0
 
+@onready var panel: PanelContainer = $Panel
 @onready var title: Label = %Title
 @onready var hint: Label = %Hint
 @onready var main_page: VBoxContainer = %MainPage
@@ -12,6 +15,8 @@ const AUDIO_TEXT_COLOR := Color(0.9, 0.87, 0.8)
 @onready var shaders_page: VBoxContainer = %ShadersPage
 
 @onready var resume_button: Button = %ResumeButton
+@onready var mouseSensitivitySlider: HSlider = %MouseSensitivitySlider
+@onready var mouseSensitivityValue: Label = %MouseSensitivityValue
 @onready var audio_button: Button = %AudioButton
 @onready var video_button: Button = %VideoButton
 @onready var quit_button: Button = %QuitButton
@@ -41,6 +46,9 @@ func _ready() -> void:
 	Settings.shader_preset_changed.connect(_on_shader_preset_changed)
 
 	resume_button.pressed.connect(close_menu)
+	mouseSensitivitySlider.min_value = Settings.MIN_MOUSE_SENSITIVITY * 100.0
+	mouseSensitivitySlider.max_value = Settings.MAX_MOUSE_SENSITIVITY * 100.0
+	mouseSensitivitySlider.value_changed.connect(onMouseSensitivityChanged)
 	audio_button.pressed.connect(_on_open_audio)
 	video_button.pressed.connect(_on_open_video)
 	shaders_button.pressed.connect(_on_open_shaders)
@@ -75,7 +83,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		open_menu()
 	elif _page == Page.MAIN:
-		close_menu()
+		close_menu(false)
 	elif _page == Page.SHADERS:
 		_back_to_video()
 	else:
@@ -84,7 +92,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 
-func open_menu() -> void:
+func open_menu(restoreMouseCapture: bool = false) -> void:
 	if _is_open:
 		return
 
@@ -92,15 +100,17 @@ func open_menu() -> void:
 	_refresh_video()
 	_show_page(Page.MAIN)
 	_previous_mouse_mode = Input.mouse_mode
+	if restoreMouseCapture or _previous_mouse_mode == Input.MOUSE_MODE_HIDDEN:
+		_previous_mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_was_tree_paused = get_tree().paused
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	MouseCapture.showCursor()
 	get_tree().paused = true
 	_is_open = true
 	show()
 	resume_button.grab_focus()
 
 
-func close_menu() -> void:
+func close_menu(captureNow: bool = true) -> void:
 	if not _is_open:
 		return
 
@@ -108,7 +118,12 @@ func close_menu() -> void:
 	hide()
 	get_tree().paused = _was_tree_paused
 	Settings.save_settings()
-	Input.mouse_mode = _previous_mouse_mode
+	if _previous_mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		Input.mouse_mode = _previous_mouse_mode
+	elif captureNow:
+		MouseCapture.capture()
+	else:
+		MouseCapture.tryCapture()
 
 
 func _show_page(page: Page) -> void:
@@ -117,11 +132,16 @@ func _show_page(page: Page) -> void:
 	audio_page.visible = page == Page.AUDIO
 	video_page.visible = page == Page.VIDEO
 	shaders_page.visible = page == Page.SHADERS
+	var halfWidth := (SHADERS_MENU_WIDTH if page == Page.SHADERS else MENU_WIDTH) / 2.0
+	panel.offset_left = -halfWidth
+	panel.offset_right = halfWidth
 
 	match page:
 		Page.MAIN:
 			title.text = "PAUSED"
 			hint.text = "Esc to resume"
+			mouseSensitivitySlider.set_value_no_signal(Settings.mouseSensitivity * 100.0)
+			_update_value_label(mouseSensitivityValue, mouseSensitivitySlider.value)
 			if visible:
 				resume_button.grab_focus()
 		Page.AUDIO:
@@ -251,6 +271,11 @@ func _on_audio_volume_changed(value: float, bus_name: String) -> void:
 	Settings.set_bus_volume_percent(bus_name, value)
 	var value_label: Label = _audio_rows[bus_name]["value"]
 	_update_value_label(value_label, value)
+
+
+func onMouseSensitivityChanged(percent: float) -> void:
+	Settings.setMouseSensitivity(percent / 100.0)
+	_update_value_label(mouseSensitivityValue, percent)
 
 
 func _on_fullscreen_toggled(toggled_on: bool) -> void:

@@ -6,10 +6,13 @@ signal shader_preset_changed(preset_id: String)
 
 const SETTINGS_PATH := "user://settings.cfg"
 const AUDIO_SECTION := "audio"
+const CONTROLS_SECTION := "controls"
 const VIDEO_SECTION := "video"
 const SHADER_SECTION := "shader"
 const MIN_VOLUME_DB := -80.0
 const SAVE_DELAY := 0.5
+const MIN_MOUSE_SENSITIVITY := 0.0
+const MAX_MOUSE_SENSITIVITY := 1.0
 
 const DEFAULT_BUS_VOLUMES: Dictionary[String, float] = {
 	"Master": 1.0,
@@ -18,6 +21,7 @@ const DEFAULT_BUS_VOLUMES: Dictionary[String, float] = {
 }
 
 var bus_volumes: Dictionary[String, float] = {}
+var mouseSensitivity: float = 1.0
 var fullscreen_enabled: bool = false
 var vsync_enabled: bool = true
 
@@ -77,6 +81,11 @@ func get_bus_volume(bus_name: String) -> float:
 	return bus_volumes.get(bus_name, 0.0)
 
 
+func setMouseSensitivity(multiplier: float) -> void:
+	mouseSensitivity = clampf(multiplier, MIN_MOUSE_SENSITIVITY, MAX_MOUSE_SENSITIVITY)
+	_queue_save()
+
+
 # Video and shader API
 
 func set_fullscreen(enabled: bool) -> void:
@@ -110,6 +119,7 @@ func save_settings() -> void:
 		var key := bus_name.to_snake_case() + "_volume"
 		config.set_value(AUDIO_SECTION, key, bus_volumes[bus_name])
 
+	config.set_value(CONTROLS_SECTION, "mouse_sensitivity", mouseSensitivity)
 	config.set_value(VIDEO_SECTION, "fullscreen", fullscreen_enabled)
 	config.set_value(VIDEO_SECTION, "vsync", vsync_enabled)
 	config.set_value(SHADER_SECTION, "preset", _shader_preset)
@@ -134,6 +144,11 @@ func _load_settings() -> void:
 		var saved_volume := float(config.get_value(AUDIO_SECTION, key, bus_volumes[bus_name]))
 		bus_volumes[bus_name] = clampf(saved_volume, 0.0, 1.0)
 
+	mouseSensitivity = clampf(
+		float(config.get_value(CONTROLS_SECTION, "mouse_sensitivity", mouseSensitivity)),
+		MIN_MOUSE_SENSITIVITY,
+		MAX_MOUSE_SENSITIVITY
+	)
 	fullscreen_enabled = bool(config.get_value(VIDEO_SECTION, "fullscreen", fullscreen_enabled))
 	vsync_enabled = bool(config.get_value(VIDEO_SECTION, "vsync", vsync_enabled))
 

@@ -1,7 +1,7 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene format=3 uid="uid://bmb2d4b4h276c"]
 
-[ext_resource type="Script" path="res://Scripts/settings_menu.gd" id="1_menu"]
-[ext_resource type="Script" path="res://Scripts/shader_preset_picker.gd" id="2_picker"]
+[ext_resource type="Script" uid="uid://buafh287uolt" path="res://Scripts/settings_menu.gd" id="1_menu"]
+[ext_resource type="Script" uid="uid://bnswb0dg4v1f3" path="res://Scripts/shader_preset_picker.gd" id="2_picker"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 bg_color = Color(0.06, 0.07, 0.12, 0.96)
@@ -10,12 +10,13 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
-content_margin_left = 12.0
-content_margin_top = 8.0
-content_margin_right = 12.0
-content_margin_bottom = 8.0
-bg_color = Color(0.32, 0.32, 0.32, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_focus"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.87, 0.42, 0.9)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
@@ -32,6 +33,17 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.32, 0.32, 0.32, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_pressed"]
 content_margin_left = 12.0
 content_margin_top = 8.0
@@ -43,13 +55,12 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_focus"]
-bg_color = Color(0, 0, 0, 0)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 0.87, 0.42, 0.9)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_check_hover"]
+content_margin_left = 12.0
+content_margin_top = 7.0
+content_margin_right = 12.0
+content_margin_bottom = 7.0
+bg_color = Color(0.15, 0.18, 0.28, 0.95)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
@@ -61,17 +72,6 @@ content_margin_top = 7.0
 content_margin_right = 12.0
 content_margin_bottom = 7.0
 bg_color = Color(0.1, 0.12, 0.2, 0.95)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_check_hover"]
-content_margin_left = 12.0
-content_margin_top = 7.0
-content_margin_right = 12.0
-content_margin_bottom = 7.0
-bg_color = Color(0.15, 0.18, 0.28, 0.95)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
@@ -94,13 +94,13 @@ CheckButton/styles/hover = SubResource("StyleBoxFlat_check_hover")
 CheckButton/styles/normal = SubResource("StyleBoxFlat_check")
 CheckButton/styles/pressed = SubResource("StyleBoxFlat_check")
 
-[node name="SettingsMenu" type="CanvasLayer"]
+[node name="SettingsMenu" type="CanvasLayer" unique_id=1365486646]
 process_mode = 3
 layer = 100
 visible = false
 script = ExtResource("1_menu")
 
-[node name="Backdrop" type="ColorRect" parent="."]
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1243873738]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -108,7 +108,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.01, 0.02, 0.05, 0.7)
 
-[node name="Panel" type="PanelContainer" parent="."]
+[node name="Panel" type="PanelContainer" parent="." unique_id=719338806]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -122,19 +122,19 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
-[node name="Margin" type="MarginContainer" parent="Panel"]
+[node name="Margin" type="MarginContainer" parent="Panel" unique_id=1258070926]
 layout_mode = 2
 theme_override_constants/margin_left = 28
 theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 28
 theme_override_constants/margin_bottom = 24
 
-[node name="VBox" type="VBoxContainer" parent="Panel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin" unique_id=1199475576]
 layout_mode = 2
 theme = SubResource("Theme_menu")
 theme_override_constants/separation = 12
 
-[node name="Title" type="Label" parent="Panel/Margin/VBox"]
+[node name="Title" type="Label" parent="Panel/Margin/VBox" unique_id=1956405262]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.87, 0.42, 1)
@@ -142,91 +142,114 @@ theme_override_font_sizes/font_size = 32
 text = "PAUSED"
 horizontal_alignment = 1
 
-[node name="MainPage" type="VBoxContainer" parent="Panel/Margin/VBox"]
+[node name="MainPage" type="VBoxContainer" parent="Panel/Margin/VBox" unique_id=1738946480]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="ResumeButton" type="Button" parent="Panel/Margin/VBox/MainPage"]
+[node name="ResumeButton" type="Button" parent="Panel/Margin/VBox/MainPage" unique_id=1902108114]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 text = "Resume"
 
-[node name="AudioButton" type="Button" parent="Panel/Margin/VBox/MainPage"]
+[node name="AudioButton" type="Button" parent="Panel/Margin/VBox/MainPage" unique_id=1427079763]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 text = "Audio Settings"
 
-[node name="VideoButton" type="Button" parent="Panel/Margin/VBox/MainPage"]
+[node name="VideoButton" type="Button" parent="Panel/Margin/VBox/MainPage" unique_id=1907169559]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 text = "Video Settings"
 
-[node name="QuitButton" type="Button" parent="Panel/Margin/VBox/MainPage"]
+[node name="MouseSensitivity" type="HBoxContainer" parent="Panel/Margin/VBox/MainPage" unique_id=470093236]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="Panel/Margin/VBox/MainPage/MouseSensitivity" unique_id=705679062]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.87, 0.8, 1)
+text = "Mouse"
+
+[node name="MouseSensitivitySlider" type="HSlider" parent="Panel/Margin/VBox/MainPage/MouseSensitivity" unique_id=1481779375]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+step = 5.0
+
+[node name="MouseSensitivityValue" type="Label" parent="Panel/Margin/VBox/MainPage/MouseSensitivity" unique_id=1210117888]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(58, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.87, 0.8, 1)
+horizontal_alignment = 2
+
+[node name="QuitButton" type="Button" parent="Panel/Margin/VBox/MainPage" unique_id=234164532]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 text = "Quit Game"
 
-[node name="AudioPage" type="VBoxContainer" parent="Panel/Margin/VBox"]
+[node name="AudioPage" type="VBoxContainer" parent="Panel/Margin/VBox" unique_id=1679385617]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="AudioRows" type="VBoxContainer" parent="Panel/Margin/VBox/AudioPage"]
+[node name="AudioRows" type="VBoxContainer" parent="Panel/Margin/VBox/AudioPage" unique_id=1191448662]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="AudioBackButton" type="Button" parent="Panel/Margin/VBox/AudioPage"]
+[node name="AudioBackButton" type="Button" parent="Panel/Margin/VBox/AudioPage" unique_id=801766271]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 text = "Back"
 
-[node name="VideoPage" type="VBoxContainer" parent="Panel/Margin/VBox"]
+[node name="VideoPage" type="VBoxContainer" parent="Panel/Margin/VBox" unique_id=1230017589]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="DisplayLabel" type="Label" parent="Panel/Margin/VBox/VideoPage"]
+[node name="DisplayLabel" type="Label" parent="Panel/Margin/VBox/VideoPage" unique_id=13414714]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.72, 0.68, 0.6, 1)
 theme_override_font_sizes/font_size = 13
 text = "DISPLAY"
 
-[node name="FullscreenCheck" type="CheckButton" parent="Panel/Margin/VBox/VideoPage"]
+[node name="FullscreenCheck" type="CheckButton" parent="Panel/Margin/VBox/VideoPage" unique_id=1144582555]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9, 0.87, 0.8, 1)
 text = "Fullscreen"
 
-[node name="VsyncCheck" type="CheckButton" parent="Panel/Margin/VBox/VideoPage"]
+[node name="VsyncCheck" type="CheckButton" parent="Panel/Margin/VBox/VideoPage" unique_id=1917729565]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9, 0.87, 0.8, 1)
 text = "VSync"
 
-[node name="EffectsLabel" type="Label" parent="Panel/Margin/VBox/VideoPage"]
+[node name="EffectsLabel" type="Label" parent="Panel/Margin/VBox/VideoPage" unique_id=645020004]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.87, 0.42, 1)
 theme_override_font_sizes/font_size = 13
 text = "SCREEN EFFECTS"
 
-[node name="ShadersButton" type="Button" parent="Panel/Margin/VBox/VideoPage"]
+[node name="ShadersButton" type="Button" parent="Panel/Margin/VBox/VideoPage" unique_id=2043905971]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 text = "Shaders"
 
-[node name="ShaderStatus" type="Label" parent="Panel/Margin/VBox/VideoPage"]
+[node name="ShaderStatus" type="Label" parent="Panel/Margin/VBox/VideoPage" unique_id=2070881430]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.72, 0.68, 0.6, 1)
@@ -234,62 +257,62 @@ theme_override_font_sizes/font_size = 13
 text = "Current: Off"
 horizontal_alignment = 1
 
-[node name="VideoBackButton" type="Button" parent="Panel/Margin/VBox/VideoPage"]
+[node name="VideoBackButton" type="Button" parent="Panel/Margin/VBox/VideoPage" unique_id=1298502677]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 text = "Back"
 
-[node name="ShadersPage" type="VBoxContainer" parent="Panel/Margin/VBox"]
+[node name="ShadersPage" type="VBoxContainer" parent="Panel/Margin/VBox" unique_id=63146597]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="ShaderPicker" type="HBoxContainer" parent="Panel/Margin/VBox/ShadersPage"]
+[node name="ShaderPicker" type="HBoxContainer" parent="Panel/Margin/VBox/ShadersPage" unique_id=1909314579]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 10
 script = ExtResource("2_picker")
 
-[node name="ListPanel" type="VBoxContainer" parent="Panel/Margin/VBox/ShadersPage/ShaderPicker"]
+[node name="ListPanel" type="VBoxContainer" parent="Panel/Margin/VBox/ShadersPage/ShaderPicker" unique_id=2044258072]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 6
 
-[node name="ListScroll" type="ScrollContainer" parent="Panel/Margin/VBox/ShadersPage/ShaderPicker/ListPanel"]
+[node name="ListScroll" type="ScrollContainer" parent="Panel/Margin/VBox/ShadersPage/ShaderPicker/ListPanel" unique_id=1518269513]
 layout_mode = 2
 size_flags_vertical = 3
 follow_focus = true
 horizontal_scroll_mode = 0
 
-[node name="ShaderList" type="VBoxContainer" parent="Panel/Margin/VBox/ShadersPage/ShaderPicker/ListPanel/ListScroll"]
+[node name="ShaderList" type="VBoxContainer" parent="Panel/Margin/VBox/ShadersPage/ShaderPicker/ListPanel/ListScroll" unique_id=1660172937]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="PreviewPanel" type="VBoxContainer" parent="Panel/Margin/VBox/ShadersPage/ShaderPicker"]
+[node name="PreviewPanel" type="VBoxContainer" parent="Panel/Margin/VBox/ShadersPage/ShaderPicker" unique_id=279451146]
 custom_minimum_size = Vector2(360, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 6
 
-[node name="PreviewLabel" type="Label" parent="Panel/Margin/VBox/ShadersPage/ShaderPicker/PreviewPanel"]
+[node name="PreviewLabel" type="Label" parent="Panel/Margin/VBox/ShadersPage/ShaderPicker/PreviewPanel" unique_id=632558299]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.72, 0.68, 0.6, 1)
 theme_override_font_sizes/font_size = 12
 text = "PREVIEW"
 horizontal_alignment = 1
 
-[node name="ShaderPreview" type="TextureRect" parent="Panel/Margin/VBox/ShadersPage/ShaderPicker/PreviewPanel"]
+[node name="ShaderPreview" type="TextureRect" parent="Panel/Margin/VBox/ShadersPage/ShaderPicker/PreviewPanel" unique_id=221706820]
 custom_minimum_size = Vector2(0, 203)
 layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="ShaderDescription" type="Label" parent="Panel/Margin/VBox/ShadersPage/ShaderPicker/PreviewPanel"]
+[node name="ShaderDescription" type="Label" parent="Panel/Margin/VBox/ShadersPage/ShaderPicker/PreviewPanel" unique_id=1596753798]
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.72, 0.68, 0.6, 1)
@@ -297,13 +320,13 @@ theme_override_font_sizes/font_size = 13
 text = "Choose a shader."
 autowrap_mode = 3
 
-[node name="ShadersBackButton" type="Button" parent="Panel/Margin/VBox/ShadersPage"]
+[node name="ShadersBackButton" type="Button" parent="Panel/Margin/VBox/ShadersPage" unique_id=243439235]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 text = "Back"
 
-[node name="Hint" type="Label" parent="Panel/Margin/VBox"]
+[node name="Hint" type="Label" parent="Panel/Margin/VBox" unique_id=1408816038]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.72, 0.68, 0.6, 1)

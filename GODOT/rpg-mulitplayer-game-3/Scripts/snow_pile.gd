@@ -59,7 +59,7 @@ func getInteractionText() -> String:
 	if _regrow_remaining > 0.0 or _growth <= 0.0:
 		return ""
 	if not is_ready_to_clear():
-		return "Snow gathering: %d%%" % mini(99, int(_growth * 100.0))
+		return "Gathering snow: %d%%" % mini(99, int(_growth * 100.0))
 	return "[LMB] Clear snow (%d left)" % _clicks_remaining
 
 func _update_visual() -> void:

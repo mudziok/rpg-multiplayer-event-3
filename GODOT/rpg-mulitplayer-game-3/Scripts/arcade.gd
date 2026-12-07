@@ -30,7 +30,7 @@ func startArcade(new_player: Player) -> bool:
 	if not TokenManager.try_spend_tokens(tokenCost):
 		return false
 	player = new_player
-	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	MouseCapture.showCursor()
 	player.process_mode = Node.PROCESS_MODE_DISABLED
 	tweenCamera(player.camera, true)
 	return true
@@ -48,7 +48,7 @@ func getInteractionText() -> String:
 func stopArcade():
 	if player == null:
 		return
-	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	MouseCapture.tryCapture()
 	player.process_mode = Node.PROCESS_MODE_INHERIT
 	tweenCamera(player.camera, false)
 	player = null
@@ -80,7 +80,7 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouse:
 		var e := event.duplicate() as InputEventMouse
 		
-		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		if MouseCapture.isCaptured():
 			var center := Vector2(arcadeSubviewport.size) / 2.0
 			e.position = center
 			e.global_position = center

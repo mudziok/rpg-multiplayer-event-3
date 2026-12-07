@@ -1,7 +1,6 @@
 [gd_scene format=4 uid="uid://dvphbgg5t05jd"]
 
 [ext_resource type="Material" uid="uid://bn5y5rb4t2jyy" path="res://Assets/BuildingMaterials/street_black.tres" id="1_miamw"]
-[ext_resource type="PackedScene" uid="uid://duw1hupfen355" path="res://Scenes/box.tscn" id="1_oy506"]
 [ext_resource type="PackedScene" uid="uid://b262npywhk0h0" path="res://Scenes/player.tscn" id="2_k1whg"]
 [ext_resource type="Material" uid="uid://gr6njfh6sq1a" path="res://Assets/BuildingMaterials/building_white_wall.tres" id="3_dpbhl"]
 [ext_resource type="PackedScene" uid="uid://b672c7iy4snmh" path="res://Assets/BuildingParts/Building_Foundation.tscn" id="3_khjn2"]
@@ -17,15 +16,20 @@
 [ext_resource type="PackedScene" uid="uid://b0y1wlug4kcyc" path="res://Assets/BuildingParts/Building_Lamp.tscn" id="11_827co"]
 [ext_resource type="PackedScene" uid="uid://lroviu2e1hce" path="res://Assets/BuildingParts/Building_Wall_2m_LargeWindow_Bottom.tscn" id="12_lrk4t"]
 [ext_resource type="PackedScene" uid="uid://pj04xk7vu7vr" path="res://Assets/BuildingParts/Building_Wall_2m_LargeWindow_Top.tscn" id="13_6feye"]
-[ext_resource type="Material" uid="uid://bcvbyarhirsqn" path="res://Assets/BuildingMaterials/street_grey.tres" id="16_12jfq"]
 [ext_resource type="PackedScene" uid="uid://ono2sa4ivn8c" path="res://Assets/BuildingParts/Street_Lamp.tscn" id="19_1r8y1"]
 [ext_resource type="PackedScene" uid="uid://bc2s8mp0gf01h" path="res://Assets/BuildingParts/Building_Addon_Banner_Cyan.tscn" id="20_cmwhy"]
 [ext_resource type="PackedScene" uid="uid://dws28ijss8eyh" path="res://Assets/BuildingParts/Building_Addon_Banner_Pink.tscn" id="21_yt7c5"]
 [ext_resource type="Material" uid="uid://blo3saqg14cev" path="res://Assets/snow.tres" id="22_7d13l"]
 [ext_resource type="PackedScene" uid="uid://cq00ipn1po30o" path="res://Assets/BuildingParts/Street_ChristmasLights.tscn" id="23_dod1m"]
 [ext_resource type="PackedScene" uid="uid://docq4f2tjkh0m" path="res://Scenes/snow_pile.tscn" id="25_kbi8e"]
+[ext_resource type="PackedScene" uid="uid://ntnl3wrysnk7" path="res://Scenes/road_center_line.tscn" id="26_road_markings"]
+[ext_resource type="PackedScene" uid="uid://3fxs4b21a57k" path="res://Scenes/sidewalk.tscn" id="27_sidewalk"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_3ffgu"]
+[sub_resource type="BoxMesh" id="BoxMesh_road"]
+size = Vector3(1000, 1, 1000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_road"]
+size = Vector3(1000, 1, 1000)
 
 [sub_resource type="BoxMesh" id="BoxMesh_lrk4t"]
 
@@ -41,6 +45,7 @@ background_mode = 2
 sky = SubResource("Sky_ugu88")
 ambient_light_source = 2
 ambient_light_color = Color(0.07867583, 0.18184876, 0.33232275, 1)
+ambient_light_energy = 0.85
 fog_enabled = true
 fog_light_color = Color(0.12012636, 0.13437861, 0.15677723, 1)
 fog_density = 0.04
@@ -585,15 +590,6 @@ emission_texture = SubResource("ViewportTexture_i4nwv")
 resource_local_to_scene = true
 material = SubResource("StandardMaterial3D_dlfae")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_e886d"]
-size = Vector3(18, 1, 18)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_827co"]
-size = Vector3(17.901245, 1, 2)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_1r8y1"]
-size = Vector3(2.8374634, 1, 2)
-
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yt7c5"]
 lifetime_randomness = 1.0
 emission_shape = 3
@@ -616,14 +612,29 @@ stereo = true
 
 [node name="WorldScene" type="Node" unique_id=395619183]
 
-[node name="Road" type="MeshInstance3D" parent="." unique_id=265576583]
-transform = Transform3D(1000, 0, 0, 0, 1, 0, 0, 0, 1000, 0, 0, 0)
-material_override = ExtResource("1_miamw")
-mesh = SubResource("BoxMesh_3ffgu")
+[node name="Road" type="StaticBody3D" parent="." unique_id=265576583]
 
-[node name="Ground" parent="." unique_id=1591399288 instance=ExtResource("1_oy506")]
-transform = Transform3D(1000, 0, 0, 0, 1, 0, 0, 0, 1000, 0, -0.5, 0)
-visible = false
+[node name="Surface" type="MeshInstance3D" parent="Road" unique_id=1393333135]
+material_override = ExtResource("1_miamw")
+mesh = SubResource("BoxMesh_road")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Road" unique_id=1189058338]
+shape = SubResource("BoxShape3D_road")
+
+[node name="CenterLines" type="Node3D" parent="Road" unique_id=1859232136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, -15)
+
+[node name="NorthEast" parent="Road/CenterLines" unique_id=1178954896 instance=ExtResource("26_road_markings")]
+transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, 0, 0, 0)
+
+[node name="NorthWest" parent="Road/CenterLines" unique_id=37859205 instance=ExtResource("26_road_markings")]
+transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 0, 0, 0)
+
+[node name="SouthEast" parent="Road/CenterLines" unique_id=1323073100 instance=ExtResource("26_road_markings")]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 0, 0)
+
+[node name="SouthWest" parent="Road/CenterLines" unique_id=1914087507 instance=ExtResource("26_road_markings")]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0, 0, 0)
 
 [node name="ArcadeBuilding" type="Node3D" parent="." unique_id=794533305]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1, 0)
@@ -731,6 +742,12 @@ transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.70710
 
 [node name="Building_Addon_Banner" parent="ArcadeBuilding" unique_id=1378783580 instance=ExtResource("9_miamw")]
 transform = Transform3D(0.70710677, 0, -0.70710665, 0, 1, 0, 0.70710665, 0, 0.70710677, -5, 6, -3)
+
+[node name="EntranceLampLeft" parent="ArcadeBuilding" unique_id=373018352 instance=ExtResource("11_827co")]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -2.35, 3.2, 0.55)
+
+[node name="EntranceLampRight" parent="ArcadeBuilding" unique_id=834328001 instance=ExtResource("11_827co")]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 2.35, 3.2, 0.55)
 
 [node name="Building_Lamp" parent="ArcadeBuilding" unique_id=327303189 instance=ExtResource("11_827co")]
 transform = Transform3D(1, 8.742277e-08, 3.8213705e-15, 0, -4.371139e-08, 1, 8.742277e-08, -1, -4.371139e-08, 2.6226832e-07, 4, -3)
@@ -1042,6 +1059,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1501566627]
 transform = Transform3D(-0.70710677, 0.5, -0.50000006, 0, 0.7071068, 0.70710677, 0.7071068, 0.49999997, -0.5, 0, 2, -15)
 light_color = Color(0.3373002, 0.21254951, 1, 1)
+light_energy = 0.8
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=723348381]
 environment = SubResource("Environment_k1whg")
@@ -1501,161 +1519,17 @@ text = "GTA 6.7"
 [node name="Screen" parent="ArcadeMachines/GTA67Arcade6" index="8" unique_id=14534935]
 mesh = SubResource("QuadMesh_x46nr")
 
-[node name="Sidewalk" type="StaticBody3D" parent="." unique_id=1990940162]
+[node name="Sidewalk" parent="." unique_id=1990940162 instance=ExtResource("27_sidewalk")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="Road1" type="MeshInstance3D" parent="Sidewalk" unique_id=1236682497]
-transform = Transform3D(12.7279215, 0, -12.7279215, 0, 1, 0, 12.7279215, 0, 12.7279215, 0, 0.5, -7)
-material_override = ExtResource("16_12jfq")
-mesh = SubResource("BoxMesh_3ffgu")
-
-[node name="Road2" type="MeshInstance3D" parent="Sidewalk" unique_id=1538266828]
-transform = Transform3D(12.5865, 0, -1.4142135, 0, 1, 0, 12.5865, 0, 1.4142135, -7, 0.5, 0)
-material_override = ExtResource("16_12jfq")
-mesh = SubResource("BoxMesh_3ffgu")
-
-[node name="Road3" type="MeshInstance3D" parent="Sidewalk" unique_id=43265720]
-transform = Transform3D(12.586499, 0, 1.4142137, 0, 1, 0, -12.586501, 0, 1.4142134, 7, 0.5, 0)
-material_override = ExtResource("16_12jfq")
-mesh = SubResource("BoxMesh_3ffgu")
-
-[node name="Road4" type="MeshInstance3D" parent="Sidewalk" unique_id=2655400]
-transform = Transform3D(2.8, 0, 3.1789145e-07, 0, 1, 0, -4.4504802e-07, 0, 2, 0, 0.5, 6)
-material_override = ExtResource("16_12jfq")
-mesh = SubResource("BoxMesh_3ffgu")
-
-[node name="Collision1" type="CollisionShape3D" parent="Sidewalk" unique_id=1602491519]
-transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0, 0.5, -7)
-shape = SubResource("BoxShape3D_e886d")
-
-[node name="Collision2" type="CollisionShape3D" parent="Sidewalk" unique_id=1504957531]
-transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -7.0349154, 0.5, -0.034915734)
-shape = SubResource("BoxShape3D_827co")
-
-[node name="Collision3" type="CollisionShape3D" parent="Sidewalk" unique_id=147639684]
-transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, 7.035, 0.5, -0.035)
-shape = SubResource("BoxShape3D_827co")
-
-[node name="Collision4" type="CollisionShape3D" parent="Sidewalk" unique_id=1084532068]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0.5, 6)
-shape = SubResource("BoxShape3D_1r8y1")
-
-[node name="Sidewalk3" type="StaticBody3D" parent="." unique_id=1340162460]
+[node name="Sidewalk3" parent="." unique_id=1340162460 instance=ExtResource("27_sidewalk")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -15, 0, -15)
 
-[node name="Road1" type="MeshInstance3D" parent="Sidewalk3" unique_id=1298728182]
-transform = Transform3D(12.7279215, 0, -12.7279215, 0, 1, 0, 12.7279215, 0, 12.7279215, 0, 0.5, -7)
-material_override = ExtResource("16_12jfq")
-mesh = SubResource("BoxMesh_3ffgu")
-
-[node name="Road2" type="MeshInstance3D" parent="Sidewalk3" unique_id=1634336415]
-transform = Transform3D(12.5865, 0, -1.4142135, 0, 1, 0, 12.5865, 0, 1.4142135, -7, 0.5, 0)
-material_override = ExtResource("16_12jfq")
-mesh = SubResource("BoxMesh_3ffgu")
-
-[node name="Road3" type="MeshInstance3D" parent="Sidewalk3" unique_id=921053884]
-transform = Transform3D(12.586499, 0, 1.4142137, 0, 1, 0, -12.586501, 0, 1.4142134, 7, 0.5, 0)
-material_override = ExtResource("16_12jfq")
-mesh = SubResource("BoxMesh_3ffgu")
-
-[node name="Road4" type="MeshInstance3D" parent="Sidewalk3" unique_id=1186856436]
-transform = Transform3D(2.8, 0, 3.1789145e-07, 0, 1, 0, -4.4504802e-07, 0, 2, 0, 0.5, 6)
-material_override = ExtResource("16_12jfq")
-mesh = SubResource("BoxMesh_3ffgu")
-
-[node name="Collision1" type="CollisionShape3D" parent="Sidewalk3" unique_id=632748477]
-transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0, 0.5, -7)
-shape = SubResource("BoxShape3D_e886d")
-
-[node name="Collision2" type="CollisionShape3D" parent="Sidewalk3" unique_id=38624805]
-transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -7.0349154, 0.5, -0.034915734)
-shape = SubResource("BoxShape3D_827co")
-
-[node name="Collision3" type="CollisionShape3D" parent="Sidewalk3" unique_id=1128233086]
-transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, 7.035, 0.5, -0.035)
-shape = SubResource("BoxShape3D_827co")
-
-[node name="Collision4" type="CollisionShape3D" parent="Sidewalk3" unique_id=1591060011]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0.5, 6)
-shape = SubResource("BoxShape3D_1r8y1")
-
-[node name="Sidewalk4" type="StaticBody3D" parent="." unique_id=1168457037]
+[node name="Sidewalk4" parent="." unique_id=1168457037 instance=ExtResource("27_sidewalk")]
 transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 15, 0, -15)
 
-[node name="Road1" type="MeshInstance3D" parent="Sidewalk4" unique_id=808423009]
-transform = Transform3D(12.7279215, 0, -12.7279215, 0, 1, 0, 12.7279215, 0, 12.7279215, 0, 0.5, -7)
-material_override = ExtResource("16_12jfq")
-mesh = SubResource("BoxMesh_3ffgu")
-
-[node name="Road2" type="MeshInstance3D" parent="Sidewalk4" unique_id=1738193602]
-transform = Transform3D(12.5865, 0, -1.4142135, 0, 1, 0, 12.5865, 0, 1.4142135, -7, 0.5, 0)
-material_override = ExtResource("16_12jfq")
-mesh = SubResource("BoxMesh_3ffgu")
-
-[node name="Road3" type="MeshInstance3D" parent="Sidewalk4" unique_id=1709449577]
-transform = Transform3D(12.586499, 0, 1.4142137, 0, 1, 0, -12.586501, 0, 1.4142134, 7, 0.5, 0)
-material_override = ExtResource("16_12jfq")
-mesh = SubResource("BoxMesh_3ffgu")
-
-[node name="Road4" type="MeshInstance3D" parent="Sidewalk4" unique_id=1232857165]
-transform = Transform3D(2.8, 0, 3.1789145e-07, 0, 1, 0, -4.4504802e-07, 0, 2, 0, 0.5, 6)
-material_override = ExtResource("16_12jfq")
-mesh = SubResource("BoxMesh_3ffgu")
-
-[node name="Collision1" type="CollisionShape3D" parent="Sidewalk4" unique_id=1895315627]
-transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0, 0.5, -7)
-shape = SubResource("BoxShape3D_e886d")
-
-[node name="Collision2" type="CollisionShape3D" parent="Sidewalk4" unique_id=1918406400]
-transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -7.0349154, 0.5, -0.034915734)
-shape = SubResource("BoxShape3D_827co")
-
-[node name="Collision3" type="CollisionShape3D" parent="Sidewalk4" unique_id=659581379]
-transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, 7.035, 0.5, -0.035)
-shape = SubResource("BoxShape3D_827co")
-
-[node name="Collision4" type="CollisionShape3D" parent="Sidewalk4" unique_id=1356329300]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0.5, 6)
-shape = SubResource("BoxShape3D_1r8y1")
-
-[node name="Sidewalk2" type="StaticBody3D" parent="." unique_id=681501130]
+[node name="Sidewalk2" parent="." unique_id=681501130 instance=ExtResource("27_sidewalk")]
 transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 0, 0, -30)
-
-[node name="Road1" type="MeshInstance3D" parent="Sidewalk2" unique_id=1367540283]
-transform = Transform3D(12.7279215, 0, -12.7279215, 0, 1, 0, 12.7279215, 0, 12.7279215, 0, 0.5, -7)
-material_override = ExtResource("16_12jfq")
-mesh = SubResource("BoxMesh_3ffgu")
-
-[node name="Road2" type="MeshInstance3D" parent="Sidewalk2" unique_id=2022317721]
-transform = Transform3D(12.5865, 0, -1.4142135, 0, 1, 0, 12.5865, 0, 1.4142135, -7, 0.5, 0)
-material_override = ExtResource("16_12jfq")
-mesh = SubResource("BoxMesh_3ffgu")
-
-[node name="Road3" type="MeshInstance3D" parent="Sidewalk2" unique_id=735264637]
-transform = Transform3D(12.586499, 0, 1.4142137, 0, 1, 0, -12.586501, 0, 1.4142134, 7, 0.5, 0)
-material_override = ExtResource("16_12jfq")
-mesh = SubResource("BoxMesh_3ffgu")
-
-[node name="Road4" type="MeshInstance3D" parent="Sidewalk2" unique_id=1185841543]
-transform = Transform3D(2.8, 0, 3.1789145e-07, 0, 1, 0, -4.4504802e-07, 0, 2, 0, 0.5, 6)
-material_override = ExtResource("16_12jfq")
-mesh = SubResource("BoxMesh_3ffgu")
-
-[node name="Collision1" type="CollisionShape3D" parent="Sidewalk2" unique_id=658105744]
-transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0, 0.5, -7)
-shape = SubResource("BoxShape3D_e886d")
-
-[node name="Collision2" type="CollisionShape3D" parent="Sidewalk2" unique_id=1086023112]
-transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -7.0349154, 0.5, -0.034915734)
-shape = SubResource("BoxShape3D_827co")
-
-[node name="Collision3" type="CollisionShape3D" parent="Sidewalk2" unique_id=1065241056]
-transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, 7.035, 0.5, -0.035)
-shape = SubResource("BoxShape3D_827co")
-
-[node name="Collision4" type="CollisionShape3D" parent="Sidewalk2" unique_id=863644558]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0.5, 6)
-shape = SubResource("BoxShape3D_1r8y1")
 
 [node name="BuildingWall_2m" parent="." unique_id=629701453 instance=ExtResource("4_dpbhl")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15, 1, -15)
@@ -1773,6 +1647,45 @@ transform = Transform3D(0.9349079, 0, -0.35489035, 0, 1, 0, 0.35489035, 0, 0.934
 
 [node name="SnowPile4" parent="." unique_id=1537446746 instance=ExtResource("25_kbi8e")]
 transform = Transform3D(0.99058074, 0, -0.13692993, 0, 1, 0, 0.13692993, 0, 0.99058074, -3.1214418, 1.054389, -1.4830892)
+
+[node name="SnowPilesOnRoad" type="Node3D" parent="." unique_id=799587056]
+
+[node name="SnowPile6" parent="SnowPilesOnRoad" unique_id=2074526169 instance=ExtResource("25_kbi8e")]
+transform = Transform3D(0.45391622, 0, -0.8910444, 0, 1, 0, 0.8910444, 0, 0.45391622, 7.350534, 0.53391683, -25.714777)
+start_ready = true
+
+[node name="SnowPile7" parent="SnowPilesOnRoad" unique_id=400543295 instance=ExtResource("25_kbi8e")]
+transform = Transform3D(0.9908735, 0, 0.13479507, 0, 1, 0, -0.13479507, 0, 0.9908735, -10.731321, 0.48344287, -22.186132)
+
+[node name="SnowPile8" parent="SnowPilesOnRoad" unique_id=566166976 instance=ExtResource("25_kbi8e")]
+transform = Transform3D(0.3708194, 0, 0.928705, 0, 1, 0, -0.928705, 0, 0.3708194, 10.577703, 0.50394946, -7.8589797)
+
+[node name="SnowPile9" parent="SnowPilesOnRoad" unique_id=251677513 instance=ExtResource("25_kbi8e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2628174, 0.47586736, -3.8762555)
+start_ready = true
+
+[node name="SnowPilesOnSidewalks" type="Node3D" parent="." unique_id=431968093]
+
+[node name="SnowPile10" parent="SnowPilesOnSidewalks" unique_id=829569000 instance=ExtResource("25_kbi8e")]
+transform = Transform3D(0.9025925, 0, -0.43049598, 0, 1, 0, 0.43049598, 0, 0.9025925, -2.8432622, 0.9586152, -25.556944)
+start_ready = true
+
+[node name="SnowPile11" parent="SnowPilesOnSidewalks" unique_id=814215683 instance=ExtResource("25_kbi8e")]
+transform = Transform3D(0.5367189, 0, 0.84376115, 0, 1, 0, -0.84376115, 0, 0.5367189, 2.7305207, 1.0118052, -26.187532)
+
+[node name="SnowPile12" parent="SnowPilesOnSidewalks" unique_id=1232809711 instance=ExtResource("25_kbi8e")]
+transform = Transform3D(0.2874068, 0, 0.9578086, 0, 1, 0, -0.9578086, 0, 0.2874068, -11.23201, 0.95699024, -18.418951)
+start_ready = true
+
+[node name="SnowPile13" parent="SnowPilesOnSidewalks" unique_id=133461012 instance=ExtResource("25_kbi8e")]
+transform = Transform3D(0.73362714, 0, 0.6795522, 0, 1, 0, -0.6795522, 0, 0.73362714, -10.672105, 0.95618147, -12.219275)
+
+[node name="SnowPile14" parent="SnowPilesOnSidewalks" unique_id=497689029 instance=ExtResource("25_kbi8e")]
+transform = Transform3D(0.67402196, 0, 0.7387113, 0, 1, 0, -0.7387113, 0, 0.67402196, 11.189127, 1.0086423, -17.128227)
+start_ready = true
+
+[node name="SnowPile15" parent="SnowPilesOnSidewalks" unique_id=2075061955 instance=ExtResource("25_kbi8e")]
+transform = Transform3D(0.31334966, 0, 0.94963783, 0, 1, 0, -0.94963783, 0, 0.31334966, 11.549716, 0.98508227, -12.274231)
 
 [editable path="ArcadeMachines/BallerArcade"]
 [editable path="ArcadeMachines/BallerArcade2"]

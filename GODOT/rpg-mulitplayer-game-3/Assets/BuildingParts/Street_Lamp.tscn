@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ono2sa4ivn8c"]
 
 [ext_resource type="Material" uid="uid://b27w3i1fepcya" path="res://Assets/BuildingMaterials/street_lights.tres" id="1_vu3nv"]
+[ext_resource type="Script" uid="uid://qecxp7i0bllc" path="res://Scripts/lamp.gd" id="2_lamp"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_e886d"]
 
@@ -10,13 +11,19 @@
 height = 6.0031433
 radius = 0.1015625
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_lamp_head"]
+radius = 0.46
+
 [node name="Street_Lamp" type="StaticBody3D" unique_id=2052376732]
+script = ExtResource("2_lamp")
 
 [node name="Light" type="SpotLight3D" parent="." unique_id=574846591]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5.9, 0)
+transform = Transform3D(1, 0, 0, 0, 7.54979e-08, 1, 0, -1, 7.54979e-08, 0, 5.9, 0)
 light_color = Color(0.9423111, 0.81737506, 0.41738245, 1)
-light_energy = 2.0
-spot_range = 11.0
+light_energy = 6.0
+light_specular = 0.2
+spot_range = 12.0
+spot_angle = 40.0
 
 [node name="Pole" type="MeshInstance3D" parent="." unique_id=1567777388]
 transform = Transform3D(0.2, 0, 0, 0, 3, 0, 0, 0, 0.2, 0, 3, 0)
@@ -34,3 +41,7 @@ mesh = SubResource("SphereMesh_e886d")
 [node name="Collision" type="CollisionShape3D" parent="." unique_id=1363273910]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9999237, 0)
 shape = SubResource("CylinderShape3D_kejmb")
+
+[node name="HeadCollision" type="CollisionShape3D" parent="." unique_id=969703820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.9, 0)
+shape = SubResource("SphereShape3D_lamp_head")

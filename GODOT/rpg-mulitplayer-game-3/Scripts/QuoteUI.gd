@@ -45,6 +45,8 @@ func _input(event: InputEvent):
 		return
 		
 	if (event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton) and event.pressed and not event.is_echo():
+		if event is InputEventKey or event.is_action_pressed("shoot"):
+			MouseCapture.capture()
 		get_viewport().set_input_as_handled()
 		_close()
 		return

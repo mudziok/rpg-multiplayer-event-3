@@ -3,13 +3,14 @@ extends CharacterBody3D
 
 const TOKEN_HUD_SCENE: PackedScene = preload("res://UI/token_hud.tscn")
 const SNOW_COUNT_SCENE: PackedScene = preload("res://UI/snow_count.tscn")
-const Projectile: PackedScene = preload("res://Scenes/Baller/projectile.tscn")
+const SNOWBALL_SCENE: PackedScene = preload("res://Scenes/snowball.tscn")
 
-const projectilce_speed = 10.0
+const SNOWBALL_SPEED = 10.0
+const MAX_SNOWBALL_SPEED = 35.0
+const CHARGE_TIME = 2.0
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 var gravity:Vector3 = Vector3(0,-12,0)
-var SENSITIVITY:float = 1
 
 @export var head: Node3D
 @export var cameraHolder: Node3D
@@ -19,48 +20,132 @@ var SENSITIVITY:float = 1
 @export var interactRaycast: RayCast3D
 @export var interactLabel: Label
 
-var _snow_click_requested: bool = false
+@onready var snowballCrosshair: CanvasLayer = $SnowballCrosshair
+
+var snowClickRequested: bool = false
+var charging := false
+var snowballCharge := 0.0
+var heldSnowballMaterial: StandardMaterial3D
 
 func _ready() -> void:
 	add_child(TOKEN_HUD_SCENE.instantiate())
 	add_child(SNOW_COUNT_SCENE.instantiate())
+	SnowballManager.snowball_held_state.connect(updateSnowballCrosshair)
+	updateSnowballCrosshair(SnowballManager.can_shoot_snowball())
 	interactRaycast.collide_with_areas = true
 	interactRaycast.add_exception(self)
 	interactLabel.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	interactLabel.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	MouseCapture.tryCapture()
 
-# obracanie kamery
 func _unhandled_input(event):
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and _can_clean_snow():
-		_snow_click_requested = true
+	if event.is_action_pressed("clip"):
+		MouseCapture.toggle()
+		get_viewport().set_input_as_handled()
+		return
+	if MouseCapture.captureOnInput(event, true):
+		get_viewport().set_input_as_handled()
+		return
+	if MouseCapture.ignoreInput(event):
+		return
+	if event.is_action_pressed("make_snowball"):
+		makeSnowball()
+		get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed("shoot") and MouseCapture.isCaptured():
+		if SnowballManager.can_shoot_snowball():
+			charging = true
+		else:
+			snowClickRequested = true
+	# obracanie kamery
 	if event is InputEventMouseMotion:
-		head.rotate_y(-event.relative.x * SENSITIVITY * 0.01)
-		cameraHolder.rotate_x(-event.relative.y * SENSITIVITY * 0.01)
+		var sensitivity := Settings.mouseSensitivity * 0.01
+		head.rotate_y(-event.relative.x * sensitivity)
+		cameraHolder.rotate_x(-event.relative.y * sensitivity)
 		cameraHolder.rotation.x = clamp(cameraHolder.rotation.x, deg_to_rad(-60), deg_to_rad(75))
-func make_snowball():
-	if SnowballManager.try_make_snowball():
-		var projectile_new = Projectile.instantiate()
-		%SnowballContainer.add_child(projectile_new)
-		
-	
-	
-func shoot_snowball():
-	if SnowballManager.try_throw_snowball():
-		var projectile_new = %SnowballContainer.get_child(0)
-		%SnowballContainer.remove_child(projectile_new)
-		get_parent().add_child(projectile_new) 
-		projectile_new.global_transform = %SnowballContainer.global_transform
-		projectile_new.linear_velocity = projectilce_speed * ( -%SnowballContainer.global_transform.basis.z )
-		get_parent().add_child(projectile_new)
-		projectile_new.setup(self)
-		
-	
+
+func makeSnowball() -> void:
+	if not SnowballManager.try_make_snowball():
+		return
+	var snowball := SNOWBALL_SCENE.instantiate()
+	var mesh: MeshInstance3D = snowball.get_node("MeshInstance3D")
+	heldSnowballMaterial = mesh.get_surface_override_material(0).duplicate()
+	mesh.set_surface_override_material(0, heldSnowballMaterial)
+	snowball.process_mode = Node.PROCESS_MODE_DISABLED
+	%SnowballContainer.add_child(snowball)
+
+
+func shootSnowball() -> void:
+	if %SnowballContainer.get_child_count() == 0 or not SnowballManager.try_throw_snowball():
+		cancelSnowballCharge()
+		return
+	var snowball: Snowball = %SnowballContainer.get_child(0)
+	snowball.reparent(get_parent())
+	snowball.setup(self)
+	snowball.process_mode = Node.PROCESS_MODE_INHERIT
+	snowball.freeze = false
+	snowball.linear_velocity = -camera.global_basis.z * lerpf(SNOWBALL_SPEED, MAX_SNOWBALL_SPEED, snowballCharge)
+	if snowballCharge >= 1.0:
+		snowball.makeBouncy()
+	$SnowballThrowSound.play()
+	get_tree().create_timer(15.0, false).timeout.connect(snowball.queue_free)
+	heldSnowballMaterial = null
+	cancelSnowballCharge()
+
+
+func updateSnowballCharge(delta: float) -> void:
+	if not charging:
+		return
+	if not MouseCapture.isCaptured():
+		cancelSnowballCharge()
+	elif Input.is_action_pressed("shoot"):
+		snowballCharge = minf(snowballCharge + delta / CHARGE_TIME, 1.0)
+		updateSnowballColor()
+	else:
+		shootSnowball()
+
+
+func cancelSnowballCharge() -> void:
+	charging = false
+	snowballCharge = 0.0
+	updateSnowballColor()
+
+
+func updateSnowballColor() -> void:
+	if heldSnowballMaterial == null:
+		return
+	var color: Color
+	if snowballCharge < 0.5:
+		color = Color.WHITE.lerp(Color.RED, snowballCharge * 2)
+	else:
+		color = Color.RED.lerp(Color.DODGER_BLUE, snowballCharge * 2 - 1)
+	heldSnowballMaterial.albedo_color = color
+	heldSnowballMaterial.emission = color
+
+
+func updateSnowballCrosshair(holdingSnowball: bool) -> void:
+	snowballCrosshair.visible = holdingSnowball and can_process()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PAUSED or what == NOTIFICATION_DISABLED:
+		snowClickRequested = false
+		if charging:
+			cancelSnowballCharge()
+		if snowballCrosshair != null:
+			snowballCrosshair.hide()
+	elif (what == NOTIFICATION_UNPAUSED or what == NOTIFICATION_ENABLED) and snowballCrosshair != null:
+		updateSnowballCrosshair(SnowballManager.can_shoot_snowball())
+
 func _physics_process(delta: float) -> void:
+	if MouseCapture.checkWeb(delta):
+		SettingsMenu.open_menu(true)
+		return
 	move(delta)
+	updateSnowballCharge(delta)
 	checkInteracting(delta)
 	#@igorekkedziorek: próbowałem robić śnieżki, nie wyszło :(
-	#check_shooting()
+	# naprawione :p
 
 
 func move(delta: float):
@@ -71,14 +156,7 @@ func move(delta: float):
 	# Handle jump.
 	if Input.is_action_just_pressed("space") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
-	
-	if Input.is_action_just_pressed("clip"):
-		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-		else:
-			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-		
-	
+
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var input_dir := Input.get_vector("left", "right", "up", "down")
@@ -89,15 +167,18 @@ func move(delta: float):
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
-	
+
 	move_and_slide()
 
 func checkInteracting(delta: float):
 	var alpha: = 0.0
-	var requested_click := _snow_click_requested
-	_snow_click_requested = false
+	var requestedClick := snowClickRequested
+	snowClickRequested = false
 	interactRaycast.force_raycast_update()
 	var interactCollider := interactRaycast.get_collider()
+	if requestedClick and MouseCapture.isCaptured():
+		if interactCollider is SnowPile:
+			interactCollider.clear_snow()
 	if interactCollider is Arcade:
 		interactLabel.text = interactCollider.getInteractionText()
 		if not interactLabel.text.is_empty():
@@ -106,22 +187,11 @@ func checkInteracting(delta: float):
 			interactLabel.modulate = Color(1, 1, 1, 0)
 			alpha = 0.0
 	elif interactCollider is SnowPile:
-		if requested_click and _can_clean_snow():
-			interactCollider.clear_snow()
 		interactLabel.text = interactCollider.getInteractionText()
 		if not interactLabel.text.is_empty():
 			alpha = 1.0
-	
+
 	interactLabel.modulate = Color(1, 1, 1, move_toward(
 		interactLabel.modulate.a,
 		alpha,
 		delta / 0.2))
-
-func _can_clean_snow() -> bool:
-	return Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
-	
-func check_shooting():
-	if Input.is_action_just_pressed("make_snowball"):
-		make_snowball()
-	elif Input.is_action_just_pressed("shoot"):
-		shoot_snowball()

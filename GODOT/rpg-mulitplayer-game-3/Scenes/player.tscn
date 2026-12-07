@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://ct2rb57h3hrlm" path="res://Scripts/player.gd" id="1_fgilr"]
 [ext_resource type="Material" uid="uid://cubwq2nluomdi" path="res://Assets/yellow_material.tres" id="3_feqbl"]
+[ext_resource type="AudioStream" uid="uid://c0nvbfoykthtt" path="res://Sounds/snowball_throw.wav" id="4_snowball_throw"]
+[ext_resource type="PackedScene" uid="uid://bmld1xfpu4uwr" path="res://UI/crosshair.tscn" id="5_crosshair"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qbkls"]
 
@@ -14,6 +16,11 @@ cameraHolder = NodePath("Head/CameraHolder")
 camera = NodePath("Head/CameraHolder/Camera3D")
 interactRaycast = NodePath("Head/CameraHolder/Camera3D/RayCast3D")
 interactLabel = NodePath("CanvasLayer/Control/Label")
+
+[node name="SnowballThrowSound" type="AudioStreamPlayer" parent="." unique_id=775090482]
+stream = ExtResource("4_snowball_throw")
+volume_db = -5.0
+bus = &"SFX"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1344355733]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -38,6 +45,10 @@ hit_back_faces = false
 [node name="SnowballContainer" type="Node3D" parent="Head/CameraHolder/Camera3D" unique_id=386218181]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5002507, -0.29433298, -1.0298929)
+
+[node name="SnowballCrosshair" parent="." unique_id=435502674 instance=ExtResource("5_crosshair")]
+layer = 2
+visible = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1925956321]
 

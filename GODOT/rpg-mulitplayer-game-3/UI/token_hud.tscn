@@ -1,13 +1,14 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://dw7lg2wgu7ova"]
 
-[ext_resource type="Script" path="res://Scripts/token_hud.gd" id="1_hud"]
+[ext_resource type="Script" uid="uid://lbgfij5ergdh" path="res://Scripts/token_hud.gd" id="1_hud"]
+[ext_resource type="AudioStream" uid="uid://fci76bad647u" path="res://Sounds/lamp_break.wav" id="2_lamp_break"]
 
-[node name="TokenHUD" type="CanvasLayer"]
+[node name="TokenHUD" type="CanvasLayer" unique_id=2130639886]
 process_mode = 3
 layer = 10
 script = ExtResource("1_hud")
 
-[node name="TokenLabel" type="Label" parent="."]
+[node name="TokenLabel" type="Label" parent="." unique_id=1900794331]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -16,10 +17,37 @@ offset_top = 20.0
 offset_right = -24.0
 offset_bottom = 56.0
 grow_horizontal = 0
-mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.87, 0.42, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 24
 text = "Tokens: 0"
 horizontal_alignment = 2
+
+[node name="LampReward" type="Label" parent="." unique_id=1062632201]
+visible = false
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -104.0
+offset_top = 54.0
+offset_right = -24.0
+offset_bottom = 84.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 0.87, 0.42, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "+1"
+horizontal_alignment = 2
+
+[node name="LampRewardTimer" type="Timer" parent="." unique_id=1722780756]
+one_shot = true
+
+[node name="LampRewardSound" type="AudioStreamPlayer" parent="." unique_id=218535781]
+stream = ExtResource("2_lamp_break")
+volume_db = -7.0
+max_polyphony = 3
+bus = &"SFX"
+
+[connection signal="timeout" from="LampRewardTimer" to="LampReward" method="hide"]

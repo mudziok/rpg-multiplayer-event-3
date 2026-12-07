@@ -1,23 +1,28 @@
 [gd_scene format=3 uid="uid://nqmwjr0apt3c"]
 
 [ext_resource type="PhysicsMaterial" uid="uid://clr6ea2hkes5b" path="res://Assets/ball_physics.tres" id="1_6tabk"]
-[ext_resource type="Script" uid="uid://cph32d5ylxf6r" path="res://Scripts/projectile.gd" id="2_hrl86"]
-[ext_resource type="Material" uid="uid://ci3ocl3p0sn4y" path="res://Assets/red_material_hard.tres" id="3_p76b6"]
+[ext_resource type="Script" uid="uid://cjq1c7u5fkomw" path="res://Scripts/snowballs/snowball.gd" id="2_hrl86"]
+[ext_resource type="Material" uid="uid://blo3saqg14cev" path="res://Assets/snow.tres" id="3_p76b6"]
 [ext_resource type="AudioStream" uid="uid://ctux4xps5pj2s" path="res://Sounds/Ball_weld.mp3" id="4_fq587"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_at5ip"]
+radius = 0.18
 
 [sub_resource type="SphereMesh" id="SphereMesh_at5ip"]
+radius = 0.18
+height = 0.36
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_f8cdk"]
-radius = 0.55
+radius = 0.23
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_yr2qt"]
-radius = 0.51
+radius = 0.19
 
 [node name="ProjectileBall" type="RigidBody3D" unique_id=1222932448 node_paths=PackedStringArray("player_col", "player_timer", "player_first_timer", "ball_col")]
 mass = 0.1
 physics_material_override = ExtResource("1_6tabk")
+freeze = true
+continuous_cd = true
 contact_monitor = true
 max_contacts_reported = 10
 script = ExtResource("2_hrl86")
@@ -25,6 +30,7 @@ player_col = NodePath("player_collision")
 player_timer = NodePath("player_collision/PlayerCollisionTimer")
 player_first_timer = NodePath("player_collision/PlayerFirstCollisionTimer")
 ball_col = NodePath("ball_collision")
+weldable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1571481876]
 shape = SubResource("SphereShape3D_at5ip")
