@@ -195,3 +195,11 @@ func checkInteracting(delta: float):
 		interactLabel.modulate.a,
 		alpha,
 		delta / 0.2))
+		
+var snowman = preload("res://Assets/BuildingParts/Snowman.glb")
+
+func _input(event):
+	if Input.is_key_pressed(KEY_E):
+		var newSnowman = snowman.instantiate()
+		get_tree().current_scene.add_child(newSnowman)
+		newSnowman.global_position = global_position
