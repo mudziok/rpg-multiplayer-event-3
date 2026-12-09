@@ -25,6 +25,8 @@ func onBodyHit(body: Node) -> void:
 		body.switchOff()
 		spawnBurst.call_deferred(global_position)
 		queue_free()
+	elif body is Snowman:
+		body.on_hit()
 	elif bouncy:
 		linear_velocity = (linear_velocity * 1.3).limit_length(40.0)
 

@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dlbhd1dk387ts"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_x0b15"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_0a3vo"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_0tkuy"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_0tkuy"]
+height = 2.5844727
+radius = 0.4501953
+
+[node name="BowlingPin" type="RigidBody3D" unique_id=580385712]
+mass = 0.03
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=852880468]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 1.3272669, 0)
+mesh = SubResource("CylinderMesh_x0b15")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1485124500]
+transform = Transform3D(0.9, 0, 0, 0, 2.085, 0, 0, 0, 0.9, 0, 1.0459852, 0)
+mesh = SubResource("SphereMesh_0a3vo")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1125084]
+transform = Transform3D(0.615, 0, 0, 0, 0.615, 0, 0, 0, 0.615, 0, 2.285516, 0)
+mesh = SubResource("SphereMesh_0tkuy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1152428980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3050501, 0)
+shape = SubResource("CylinderShape3D_0tkuy")

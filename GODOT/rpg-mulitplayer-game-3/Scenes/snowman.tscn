@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://b3m0hxmvok2fb"]
+
+[ext_resource type="PackedScene" uid="uid://bpi3e7htg43uh" path="res://Assets/BuildingParts/Snowman.glb" id="1_7a22t"]
+[ext_resource type="Script" uid="uid://dfqxeay1ddnub" path="res://Scripts/snowman.gd" id="1_uo00j"]
+[ext_resource type="AudioStream" uid="uid://de1pe2udtj0er" path="res://Sounds/snowman.mp3" id="3_i1e4d"]
+[ext_resource type="Script" uid="uid://dt0sasxj8p7ua" path="res://Scripts/health.gd" id="4_l5jrg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i1e4d"]
+size = Vector3(3.3219604, 4.6844482, 3.3537598)
+
+[node name="Snowman" type="CharacterBody3D" unique_id=2022607498]
+script = ExtResource("1_uo00j")
+follow_speed = 20.0
+rotation_speed = 1.0
+
+[node name="Model" parent="." unique_id=384955389 instance=ExtResource("1_7a22t")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 1.0957131, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2024166167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.050811768, 2.4393985, 0.0025634766)
+shape = SubResource("BoxShape3D_i1e4d")
+
+[node name="DamageSound" type="AudioStreamPlayer3D" parent="." unique_id=641130503]
+stream = ExtResource("3_i1e4d")
+bus = &"SFX"
+
+[node name="Health" type="Node" parent="." unique_id=676107]
+script = ExtResource("4_l5jrg")
+start_health = 3
+metadata/_custom_type_script = "uid://dt0sasxj8p7ua"

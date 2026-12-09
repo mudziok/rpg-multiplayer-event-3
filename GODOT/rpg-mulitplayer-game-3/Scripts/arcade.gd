@@ -6,6 +6,7 @@ extends StaticBody3D
 @export var cameraPosition: Node3D
 @export var lookAtAnimationDuration: float
 @export var gameLink: String
+@export var interactionTextOverride: String
 
 @export_group("Tokens")
 @export_range(0, 1000000, 1) var tokenCost: int = 1
@@ -37,7 +38,7 @@ func startArcade(new_player: Player) -> bool:
 
 func getInteractionText() -> String:
 	if arcadeSubviewport == null and gameLink.is_empty():
-		return ""
+		return interactionTextOverride
 	if tokenCost == 0:
 		return "[E] Play (free)"
 	if not TokenManager.can_afford(tokenCost):
