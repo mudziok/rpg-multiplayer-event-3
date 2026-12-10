@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://7uxrn0idkhqw"]
+
+[ext_resource type="PackedScene" uid="uid://dlbhd1dk387ts" path="res://Scenes/bowling_pin.tscn" id="1_35saw"]
+
+[node name="Pins" type="Node3D" unique_id=660414019]
+
+[node name="BowlingPin" parent="." unique_id=1211848543 instance=ExtResource("1_35saw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.016983509, 0)
+
+[node name="BowlingPin2" parent="." unique_id=549852086 instance=ExtResource("1_35saw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.016983509, -2)
+
+[node name="BowlingPin3" parent="." unique_id=1925635005 instance=ExtResource("1_35saw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.016983509, -2)
+
+[node name="BowlingPin4" parent="." unique_id=1477068353 instance=ExtResource("1_35saw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.016983509, -4)
+
+[node name="BowlingPin6" parent="." unique_id=1969466646 instance=ExtResource("1_35saw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -0.016983509, -4)
+
+[node name="BowlingPin7" parent="." unique_id=2049984038 instance=ExtResource("1_35saw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.016983509, -6)
+
+[node name="BowlingPin8" parent="." unique_id=1392580531 instance=ExtResource("1_35saw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.016983509, -6)
+
+[node name="BowlingPin9" parent="." unique_id=590811014 instance=ExtResource("1_35saw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.016983509, -6)
+
+[node name="BowlingPin10" parent="." unique_id=66740684 instance=ExtResource("1_35saw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.016983509, -6)
+
+[node name="BowlingPin5" parent="." unique_id=512657222 instance=ExtResource("1_35saw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -0.016983509, -4)

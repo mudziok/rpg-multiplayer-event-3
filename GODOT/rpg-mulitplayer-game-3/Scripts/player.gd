@@ -4,6 +4,7 @@ extends CharacterBody3D
 const TOKEN_HUD_SCENE: PackedScene = preload("res://UI/token_hud.tscn")
 const SNOW_COUNT_SCENE: PackedScene = preload("res://UI/snow_count.tscn")
 const SNOWBALL_SCENE: PackedScene = preload("res://Scenes/snowball.tscn")
+const SNOWMAN_SCENE: PackedScene = preload("res://Scenes/snowman.tscn")
 
 const SNOWBALL_SPEED = 10.0
 const MAX_SNOWBALL_SPEED = 35.0
@@ -57,6 +58,7 @@ func _unhandled_input(event):
 			charging = true
 		else:
 			snowClickRequested = true
+		
 	# obracanie kamery
 	if event is InputEventMouseMotion:
 		var sensitivity := Settings.mouseSensitivity * 0.01
@@ -190,16 +192,13 @@ func checkInteracting(delta: float):
 		interactLabel.text = interactCollider.getInteractionText()
 		if not interactLabel.text.is_empty():
 			alpha = 1.0
+	elif Input.is_action_just_pressed("interact"):
+		var newSnowman = SNOWMAN_SCENE.instantiate()
+		get_tree().current_scene.add_child(newSnowman)
+		newSnowman.global_position = global_position
+		newSnowman.set_player(self)
 
 	interactLabel.modulate = Color(1, 1, 1, move_toward(
 		interactLabel.modulate.a,
 		alpha,
 		delta / 0.2))
-		
-var snowman = preload("res://Assets/BuildingParts/Snowman.glb")
-
-func _input(event):
-	if Input.is_key_pressed(KEY_E):
-		var newSnowman = snowman.instantiate()
-		get_tree().current_scene.add_child(newSnowman)
-		newSnowman.global_position = global_position
