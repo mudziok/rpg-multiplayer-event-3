@@ -2,7 +2,7 @@ class_name Arcade
 extends StaticBody3D
 
 @export var arcadeSubviewport: SubViewport
-@export var screenQuad: MeshInstance3D
+@onready var screenQuad: MeshInstance3D = $Screen
 @export var cameraPosition: Node3D
 @export var lookAtAnimationDuration: float
 @export var gameLink: String
@@ -15,6 +15,17 @@ var player: Player = null
 var lastMousePos := Vector2.ZERO
 
 var cameraTween: Tween = null
+
+func _ready():
+	if arcadeSubviewport == null or screenQuad == null:
+		return
+	var mat := StandardMaterial3D.new()
+	mat.albedo_texture = arcadeSubviewport.get_texture()
+	mat.emission_enabled = true
+	mat.emission_texture = arcadeSubviewport.get_texture()
+	mat.emission_energy_multiplier = 1.2
+	screenQuad.material_override = mat
+	pass
 
 func startArcade(new_player: Player) -> bool:
 	if player != null or new_player == null:
@@ -34,6 +45,7 @@ func startArcade(new_player: Player) -> bool:
 	MouseCapture.showCursor()
 	player.process_mode = Node.PROCESS_MODE_DISABLED
 	tweenCamera(player.camera, true)
+	arcadeSubviewport.propagate_call("on_arcade_interact", [true]) 
 	return true
 
 func getInteractionText() -> String:

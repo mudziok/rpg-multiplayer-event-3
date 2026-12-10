@@ -7,7 +7,7 @@
 
 [sub_resource type="SphereMesh" id="SphereMesh_e886d"]
 
-[node name="Street_ChristmasLights" type="StaticBody3D" unique_id=1637236697]
+[node name="Street_ChristmasLights" type="Node3D" unique_id=1562253643]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 0, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1518391948]

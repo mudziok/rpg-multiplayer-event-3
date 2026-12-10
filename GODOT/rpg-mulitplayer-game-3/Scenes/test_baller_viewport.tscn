@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cvlium41oiwmt"]
+
+[ext_resource type="PackedScene" uid="uid://buplc4610d787" path="res://Scenes/baller_game.tscn" id="1_br1f7"]
+
+[node name="TestBallerViewport" type="SubViewportContainer" unique_id=331789536]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BallerGame" parent="." unique_id=1868850384 instance=ExtResource("1_br1f7")]
+render_target_update_mode = 4

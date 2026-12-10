@@ -13,7 +13,7 @@
 [node name="BallerGame" type="SubViewport" unique_id=1868850384]
 own_world_3d = true
 handle_input_locally = false
-size = Vector2i(1938, 1012)
+size = Vector2i(1000, 1000)
 script = ExtResource("1_og5y5")
 Levels = Array[PackedScene]([ExtResource("2_usap8"), ExtResource("2_m124g"), ExtResource("3_usap8"), ExtResource("4_8sv6j"), ExtResource("5_htc0e"), ExtResource("6_18wb2"), ExtResource("7_s0y0i")])
 
