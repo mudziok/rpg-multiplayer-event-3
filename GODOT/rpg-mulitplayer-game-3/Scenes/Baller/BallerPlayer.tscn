@@ -9,14 +9,15 @@
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_rpqav"]
 
-[node name="CharacterBody3D" type="CharacterBody3D" unique_id=37705661 node_paths=PackedStringArray("shoot_timer", "shoot_point", "head", "camera", "level_ui")]
+[node name="BallerPlayer" type="CharacterBody3D" unique_id=37705661 node_paths=PackedStringArray("shoot_timer", "shoot_point", "head", "camera")]
+collision_layer = 4
+collision_mask = 25
 script = ExtResource("1_rpqav")
 shoot_timer = NodePath("ShootCooldownTimer")
 shoot_point = NodePath("Head/Camera3D/CSGBox3D/ShootPoint")
 projectile = ExtResource("2_gntrk")
 head = NodePath("Head")
 camera = NodePath("Head/Camera3D")
-level_ui = NodePath("CanvasLayer/Control/Level UI")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1344355733]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -45,6 +46,7 @@ wait_time = 0.25
 one_shot = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1925956321]
+visible = false
 
 [node name="Control" type="Control" parent="CanvasLayer" unique_id=1381679210]
 layout_mode = 3

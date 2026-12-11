@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://c8uu102igx8t7"]
+
+[ext_resource type="Material" uid="uid://bls4oaleiudrq" path="res://Assets/green_material.tres" id="1_green"]
+[ext_resource type="Material" uid="uid://ngkdsn0se0bw" path="res://Assets/gold_material.tres" id="2_gold"]
+[ext_resource type="ArrayMesh" path="res://Assets/corner_wall_mesh.tres" id="3_corner"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_ii4w4"]
+material = ExtResource("1_green")
+left_to_right = 0.0
+size = Vector3(2, 1, 2)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_qra7f"]
+data = PackedVector3Array(-1, 0.5, 1, 1, -0.5, 1, -1, -0.5, 1, -1, 0.5, -1, -1, -0.5, -1, 1, -0.5, -1, -1, 0.5, 1, -1, 0.5, -1, 1, -0.5, 1, -1, 0.5, -1, 1, -0.5, -1, 1, -0.5, 1, -1, 0.5, -1, -1, 0.5, 1, -1, -0.5, -1, -1, 0.5, 1, -1, -0.5, 1, -1, -0.5, -1, -1, -0.5, 1, 1, -0.5, 1, -1, -0.5, -1, 1, -0.5, 1, 1, -0.5, -1, -1, -0.5, -1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ii4w4"]
+material = ExtResource("1_green")
+size = Vector3(2, 1, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ii4w4"]
+size = Vector3(2, 1, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pa0xc"]
+material = ExtResource("2_gold")
+size = Vector3(0.4, 1, 2)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_7h0kd"]
+data = PackedVector3Array(-0.19999999, 0.5, 1, 0.19999999, 0.5, 1, -0.19999999, -0.5, 1, 0.19999999, 0.5, 1, 0.19999999, -0.5, 1, -0.19999999, -0.5, 1, 0.19999999, 0.5, -1, -0.19999999, 0.5, -1, 0.19999999, -0.5, -1, -0.19999999, 0.5, -1, -0.19999999, -0.5, -1, 0.19999999, -0.5, -1, 0.19999999, 0.5, 1, 0.19999999, 0.5, -1, 0.19999999, -0.5, 1, 0.19999999, 0.5, -1, 0.19999999, -0.5, -1, 0.19999999, -0.5, 1, -0.19999999, 0.5, -1, -0.19999999, 0.5, 1, -0.19999999, -0.5, -1, -0.19999999, 0.5, 1, -0.19999999, -0.5, 1, -0.19999999, -0.5, -1, 0.19999999, 0.5, 1, -0.19999999, 0.5, 1, 0.19999999, 0.5, -1, -0.19999999, 0.5, 1, -0.19999999, 0.5, -1, 0.19999999, 0.5, -1, -0.19999999, -0.5, 1, 0.19999999, -0.5, 1, -0.19999999, -0.5, -1, 0.19999999, -0.5, 1, 0.19999999, -0.5, -1, -0.19999999, -0.5, -1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d6bvg"]
+transparency = 1
+albedo_color = Color(0, 0.8980392, 0.7529412, 0.25882354)
+metallic = 1.0
+roughness = 0.17
+
+[sub_resource type="BoxMesh" id="BoxMesh_7ivye"]
+material = SubResource("StandardMaterial3D_d6bvg")
+size = Vector3(0.4, 1, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_corner_a"]
+size = Vector3(0.4, 1, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_corner_b"]
+size = Vector3(1.6, 1, 0.4)
+
+[node name="Tiles" type="Node3D" unique_id=1768609016]
+
+[node name="Slope" type="MeshInstance3D" parent="." unique_id=379800252]
+mesh = SubResource("PrismMesh_ii4w4")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Slope" unique_id=1136631018]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Slope/StaticBody3D" unique_id=1559268755]
+shape = SubResource("ConcavePolygonShape3D_qra7f")
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=2040843524]
+mesh = SubResource("BoxMesh_ii4w4")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=1445732073]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=1826912676]
+shape = SubResource("BoxShape3D_ii4w4")
+
+[node name="Wall" type="MeshInstance3D" parent="." unique_id=629777105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0)
+mesh = SubResource("BoxMesh_pa0xc")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Wall" unique_id=204457603]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall/StaticBody3D" unique_id=684543169]
+shape = SubResource("ConcavePolygonShape3D_7h0kd")
+
+[node name="Glass" type="MeshInstance3D" parent="." unique_id=82198100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0)
+mesh = SubResource("BoxMesh_7ivye")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Glass" unique_id=1958329755]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Glass/StaticBody3D" unique_id=2100954618]
+shape = SubResource("ConcavePolygonShape3D_7h0kd")
+
+[node name="Corner" type="MeshInstance3D" parent="." unique_id=1838105529]
+mesh = ExtResource("3_corner")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Corner" unique_id=1838105530]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Corner/StaticBody3D" unique_id=1838105531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0)
+shape = SubResource("BoxShape3D_corner_a")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Corner/StaticBody3D" unique_id=1838105532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0, 0.8)
+shape = SubResource("BoxShape3D_corner_b")

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bwofsq6pfshjm"]
+
+[ext_resource type="Script" uid="uid://bwuf0xil0cwou" path="res://Scenes/Baller/boxer_end.gd" id="1_ymkt8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0yik1"]
+albedo_color = Color(0.8130368, 0.04881104, 0.99999994, 1)
+metallic = 1.0
+roughness = 0.17
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ymkt8"]
+height = 0.3
+radius = 0.8
+
+[node name="BoxerEnd" type="Node3D" unique_id=1300357796]
+script = ExtResource("1_ymkt8")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=713484327]
+material_override = SubResource("StandardMaterial3D_0yik1")
+size = Vector3(1.5, 0.1, 1.5)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=121133695]
+collision_mask = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=879548584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06011963, 0)
+shape = SubResource("CylinderShape3D_ymkt8")

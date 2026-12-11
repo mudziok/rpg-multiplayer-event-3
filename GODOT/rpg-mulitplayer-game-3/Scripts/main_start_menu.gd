@@ -13,4 +13,4 @@ func _process(delta: float) -> void:
 
 func _play_pressed():
 	MouseCapture.capture()
-	find_parent("BallerGame").next_level()
+	find_parent("Games").next_level()

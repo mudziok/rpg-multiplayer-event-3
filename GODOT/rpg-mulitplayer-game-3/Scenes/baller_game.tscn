@@ -1,20 +1,13 @@
 [gd_scene format=3 uid="uid://buplc4610d787"]
 
 [ext_resource type="Script" uid="uid://e7gtg1se66fr" path="res://Scripts/baller_game.gd" id="1_og5y5"]
-[ext_resource type="PackedScene" uid="uid://kdny16e80a1x" path="res://Scenes/Baller/main_start_menu.tscn" id="2_l3lkt"]
-[ext_resource type="PackedScene" uid="uid://bp2urseug52aj" path="res://Scenes/Baller/levels/L1.tscn" id="2_m124g"]
-[ext_resource type="PackedScene" uid="uid://bym3gl1ijd8e6" path="res://Scenes/Baller/levels/TemplateLevel.tscn" id="2_usap8"]
-[ext_resource type="PackedScene" uid="uid://cpc4hswyseq55" path="res://Scenes/Baller/levels/L2.tscn" id="3_usap8"]
-[ext_resource type="PackedScene" uid="uid://dkt6epniglgs0" path="res://Scenes/Baller/levels/L3.tscn" id="4_8sv6j"]
-[ext_resource type="PackedScene" uid="uid://bxyfac3gi4qnb" path="res://Scenes/Baller/levels/L4.tscn" id="5_htc0e"]
-[ext_resource type="PackedScene" uid="uid://d2rxa3vy66irm" path="res://Scenes/Baller/levels/L5.tscn" id="6_18wb2"]
-[ext_resource type="PackedScene" uid="uid://rymjpxoptp7j" path="res://Scenes/Baller/end_screen_menu.tscn" id="7_s0y0i"]
+[ext_resource type="PackedScene" uid="uid://dn4ik5ybbv1o0" path="res://Scenes/Baller/levels/tylko ten folder jest uzywany/multilevel.tscn" id="2_h4rep"]
 
 [node name="BallerGame" type="SubViewport" unique_id=1868850384]
 own_world_3d = true
 handle_input_locally = false
-size = Vector2i(1938, 1012)
+size = Vector2i(1000, 1000)
 script = ExtResource("1_og5y5")
-Levels = Array[PackedScene]([ExtResource("2_usap8"), ExtResource("2_m124g"), ExtResource("3_usap8"), ExtResource("4_8sv6j"), ExtResource("5_htc0e"), ExtResource("6_18wb2"), ExtResource("7_s0y0i")])
+level_scene = ExtResource("2_h4rep")
 
-[node name="Node2D" parent="." unique_id=1045811294 instance=ExtResource("2_l3lkt")]
+[node name="Multilevel" parent="." unique_id=304292554 instance=ExtResource("2_h4rep")]
