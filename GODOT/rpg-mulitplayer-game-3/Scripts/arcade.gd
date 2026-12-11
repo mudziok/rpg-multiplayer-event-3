@@ -7,6 +7,9 @@ extends StaticBody3D
 @export var lookAtAnimationDuration: float
 @export var gameLink: String
 @export var interactionTextOverride: String
+@export var arcade_name: String
+@export var playerName: String
+@export var idleTexture: Texture2D
 
 @export_group("Tokens")
 @export_range(0, 1000000, 1) var tokenCost: int = 1
@@ -15,17 +18,36 @@ var player: Player = null
 var lastMousePos := Vector2.ZERO
 
 var cameraTween: Tween = null
+var view: SubViewport
+var viewCam: Camera3D
 
 func _ready():
-	if arcadeSubviewport == null or screenQuad == null:
+	if arcade_name:
+		$Box/Label3D.text = arcade_name
+	
+	if screenQuad == null:
 		return
+	if arcadeSubviewport:
+		view = SubViewport.new()
+		view.size = arcadeSubviewport.size
+		add_child(view)
+		view.world_3d = arcadeSubviewport.find_world_3d()
+		viewCam = Camera3D.new()
+		view.add_child(viewCam)
+		viewCam.current = true
+	
+	if idleTexture:
+		setScreen(idleTexture)
+	elif view:
+		setScreen(view.get_texture())
+
+func setScreen(texture):
 	var mat := StandardMaterial3D.new()
-	mat.albedo_texture = arcadeSubviewport.get_texture()
+	mat.albedo_texture = texture
 	mat.emission_enabled = true
-	mat.emission_texture = arcadeSubviewport.get_texture()
+	mat.emission_texture = texture
 	mat.emission_energy_multiplier = 1.2
 	screenQuad.material_override = mat
-	pass
 
 func startArcade(new_player: Player) -> bool:
 	if player != null or new_player == null:
@@ -42,10 +64,11 @@ func startArcade(new_player: Player) -> bool:
 	if not TokenManager.try_spend_tokens(tokenCost):
 		return false
 	player = new_player
+	setScreen(view.get_texture())
 	MouseCapture.showCursor()
 	player.process_mode = Node.PROCESS_MODE_DISABLED
 	tweenCamera(player.camera, true)
-	arcadeSubviewport.propagate_call("on_arcade_interact", [true]) 
+	getGamePlayer().on_arcade_interact(true)
 	return true
 
 func getInteractionText() -> String:
@@ -65,7 +88,17 @@ func stopArcade():
 	player.process_mode = Node.PROCESS_MODE_INHERIT
 	tweenCamera(player.camera, false)
 	player = null
-	arcadeSubviewport.propagate_call("on_arcade_interact", [false])
+	getGamePlayer().on_arcade_interact(false)
+
+func getGamePlayer():
+	return arcadeSubviewport.get_child(0).get_node_or_null(playerName)
+
+func _process(delta):
+	if view == null:
+		return
+	var gamePlayer = getGamePlayer()
+	if gamePlayer:
+		viewCam.global_transform = gamePlayer.camera.global_transform
 
 func tweenCamera(camera: Camera3D, toArcade: bool):
 	if cameraTween:
@@ -90,26 +123,9 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	
-	if event is InputEventMouse:
-		var e := event.duplicate() as InputEventMouse
-		
-		if MouseCapture.isCaptured():
-			var center := Vector2(arcadeSubviewport.size) / 2.0
-			e.position = center
-			e.global_position = center
-		else:
-			var pos = screenToViewport(event.position)
-			if pos == null:
-				get_viewport().set_input_as_handled()
-				return
-			e.position = pos
-			e.global_position = pos
-			if e is InputEventMouseMotion:
-				e.relative = pos - lastMousePos
-			lastMousePos = pos
-		arcadeSubviewport.push_input(e, true)
-	else:
-		arcadeSubviewport.push_input(event)
+	var gamePlayer = getGamePlayer()
+	if gamePlayer:
+		gamePlayer.handle_input(event)
 
 func screenToViewport(screenPos: Vector2):
 	var from := player.camera.project_ray_origin(screenPos)

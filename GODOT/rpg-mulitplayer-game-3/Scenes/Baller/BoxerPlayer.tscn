@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://c7ohamtsj6stb"]
+
+[ext_resource type="Script" uid="uid://b7ooye6j45001" path="res://Scenes/Baller/boxer_player.gd" id="1_4vrs0"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qbkls"]
+radius = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hccsc"]
+albedo_color = Color(0, 0.7604373, 0.5535336, 1)
+metallic_specular = 0.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_xgoj3"]
+size = Vector3(1, 2, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ii4w4"]
+
+[node name="BoxerPlayer" type="CharacterBody3D" unique_id=37705661 node_paths=PackedStringArray("head", "camera")]
+collision_layer = 2
+collision_mask = 25
+script = ExtResource("1_4vrs0")
+head = NodePath("Head")
+camera = NodePath("Head/Camera3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1344355733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_qbkls")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1862481592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = SubResource("StandardMaterial3D_hccsc")
+mesh = SubResource("BoxMesh_xgoj3")
+
+[node name="Head" type="Node3D" parent="." unique_id=769739940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=491000057]
+
+[node name="ShootCooldownTimer" type="Timer" parent="." unique_id=366538688]
+wait_time = 0.25
+one_shot = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1925956321]
+visible = false
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1381679210]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Level UI" type="Label" parent="CanvasLayer/Control" unique_id=1283441235]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 32
+text = "Level: 0"
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1218919647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1202295, 0)
+shape = SubResource("BoxShape3D_ii4w4")

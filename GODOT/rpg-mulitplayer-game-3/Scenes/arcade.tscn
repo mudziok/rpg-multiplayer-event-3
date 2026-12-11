@@ -18,7 +18,7 @@ transform = Transform3D(0.8506501, 0, 0, 0, 1.1332172, 0.14407967, 0, -0.3289490
 
 [node name="Label3D" type="Label3D" parent="Box" unique_id=1377765148]
 transform = Transform3D(1, 0, 0, 0, 1, -4.4703484e-08, 0, 1.1920929e-07, 1.0000001, 0, 0.39229435, 0.5036478)
-text = "Baller"
+text = "Placeholder"
 font_size = 42
 
 [node name="Box2" parent="." unique_id=56543312 instance=ExtResource("1_3ufcg")]

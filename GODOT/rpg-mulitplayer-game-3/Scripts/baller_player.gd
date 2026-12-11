@@ -1,4 +1,4 @@
-extends CharacterBody3D
+extends ArcadePlayer
 
 @export_category("Variables")
 @export var shoot_speed:float = 10.0
@@ -18,9 +18,7 @@ var gravity:Vector3 = Vector3(0,-12,0)
 var can_shoot:bool = true
 
 @export var head:Node3D
-@export var camera:Camera3D
-
-@export var level_ui:Label
+@export var start_point:Node3D
 
 var movementInput := {"left": false, "right": false, "up": false, "down": false}
 
@@ -34,7 +32,7 @@ func on_arcade_interact(isPlaying: bool):
 func _ready() -> void:
 	MouseCapture.tryCapture()
 
-func _input(event: InputEvent) -> void:
+func handle_input(event: InputEvent) -> void:
 	if MouseCapture.captureOnInput(event):
 		return
 	# obracanie kamery
@@ -58,14 +56,12 @@ func _input(event: InputEvent) -> void:
 		_shoot()
 	
 	if event.is_action_pressed("reset"):
-		find_parent("BallerGame").reload_level()
+		get_parent().reset_player(self)
 	
 	if event.is_action_pressed("clip"):
 		MouseCapture.toggle()
 
 func _physics_process(delta: float) -> void:
-	level_ui.text = "Level: " +str(find_parent("BallerGame").get_level())
-	
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += gravity * delta
@@ -85,10 +81,11 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 	
-	# odbijanie się od powietrza
+	# odbijanie się od powietrza # co to znaczy XD? 
 	if global_position.y < -10.0:
 		velocity = Vector3.ZERO
-		global_position = $"../StartPoint".global_position
+		if start_point:
+			global_position = start_point.global_position
 	
 	move_and_slide()
 
@@ -100,5 +97,5 @@ func _shoot():
 		
 		projectile_new.global_transform = shoot_point.global_transform
 		projectile_new.linear_velocity = shoot_speed * ( -shoot_point.global_transform.basis.z )
-		find_parent("BallerGame").get_child(0).add_child(projectile_new)
+		get_parent().add_child(projectile_new)
 		projectile_new.setup(self)

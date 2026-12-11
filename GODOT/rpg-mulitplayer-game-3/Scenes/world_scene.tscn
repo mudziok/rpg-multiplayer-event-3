@@ -25,6 +25,7 @@
 [ext_resource type="PackedScene" uid="uid://7uxrn0idkhqw" path="res://Scenes/pins.tscn" id="25_tgfwc"]
 [ext_resource type="PackedScene" uid="uid://ntnl3wrysnk7" path="res://Scenes/road_center_line.tscn" id="26_road_markings"]
 [ext_resource type="PackedScene" uid="uid://3fxs4b21a57k" path="res://Scenes/sidewalk.tscn" id="27_sidewalk"]
+[ext_resource type="Texture2D" uid="uid://bvsntsr47o548" path="res://Assets/Sprites/Baller_jumpscare.png" id="99_ballerjs"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_road"]
 size = Vector3(1000, 1, 1000)
@@ -280,29 +281,8 @@ transform = Transform3D(1, 8.742277e-08, 3.8213705e-15, 0, -4.371139e-08, 1, 8.7
 [node name="Building_Lamp3" parent="ArcadeBuilding" unique_id=1809504048 instance=ExtResource("11_827co")]
 transform = Transform3D(1, 8.742277e-08, 3.8213705e-15, 0, -4.371139e-08, 1, 8.742277e-08, -1, -4.371139e-08, 9.616506e-07, 4, -11)
 
-[node name="Building_Lamp10" parent="ArcadeBuilding" unique_id=372807602 instance=ExtResource("11_827co")]
-transform = Transform3D(1, 8.742277e-08, 3.8213705e-15, 0, -4.371139e-08, 1, 8.742277e-08, -1, -4.371139e-08, 1.3113416e-06, 4, -15)
-
-[node name="Building_Lamp11" parent="ArcadeBuilding" unique_id=679248136 instance=ExtResource("11_827co")]
-transform = Transform3D(1, 8.742277e-08, 3.8213705e-15, 0, -4.371139e-08, 1, 8.742277e-08, -1, -4.371139e-08, -3.9999986, 4, -15)
-
-[node name="Building_Lamp12" parent="ArcadeBuilding" unique_id=528845949 instance=ExtResource("11_827co")]
-transform = Transform3D(1, 8.742277e-08, 3.8213705e-15, 0, -4.371139e-08, 1, 8.742277e-08, -1, -4.371139e-08, 4.0000014, 4, -15)
-
-[node name="Building_Lamp4" parent="ArcadeBuilding" unique_id=809543319 instance=ExtResource("11_827co")]
-transform = Transform3D(1, 8.742277e-08, 3.8213705e-15, 0, -4.371139e-08, 1, 8.742277e-08, -1, -4.371139e-08, -3.999999, 4, -11)
-
-[node name="Building_Lamp6" parent="ArcadeBuilding" unique_id=1526400569 instance=ExtResource("11_827co")]
-transform = Transform3D(1, 8.742277e-08, 3.8213705e-15, 0, -4.371139e-08, 1, 8.742277e-08, -1, -4.371139e-08, 4.000001, 4, -11)
-
 [node name="Building_Lamp5" parent="ArcadeBuilding" unique_id=938566200 instance=ExtResource("11_827co")]
 transform = Transform3D(1, 8.742277e-08, 3.8213705e-15, 0, -4.371139e-08, 1, 8.742277e-08, -1, -4.371139e-08, -3.9999993, 4, -7.0000005)
-
-[node name="Building_Lamp8" parent="ArcadeBuilding" unique_id=391632956 instance=ExtResource("11_827co")]
-transform = Transform3D(1, 8.742277e-08, 3.8213705e-15, 0, -4.371139e-08, 1, 8.742277e-08, -1, -4.371139e-08, -7.9999995, 4, -7.0000005)
-
-[node name="Building_Lamp9" parent="ArcadeBuilding" unique_id=1575266479 instance=ExtResource("11_827co")]
-transform = Transform3D(1, 8.742277e-08, 3.8213705e-15, 0, -4.371139e-08, 1, 8.742277e-08, -1, -4.371139e-08, 8.000001, 4, -6.9999995)
 
 [node name="Building_Lamp7" parent="ArcadeBuilding" unique_id=575058899 instance=ExtResource("11_827co")]
 transform = Transform3D(1, 8.742277e-08, 3.8213705e-15, 0, -4.371139e-08, 1, 8.742277e-08, -1, -4.371139e-08, 4.0000005, 4, -6.9999995)
@@ -579,7 +559,7 @@ transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.70710
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1, -13.44236)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1501566627]
-transform = Transform3D(-0.70710677, 0.5, -0.50000006, 0, 0.7071068, 0.70710677, 0.7071068, 0.49999997, -0.5, 0, 2, -15)
+transform = Transform3D(-0.70710677, 0.5, -0.50000006, 0, 0.7071068, 0.70710677, 0.7071068, 0.49999997, -0.5, 0, 2, -18.081896)
 light_color = Color(0.3373002, 0.21254951, 1, 1)
 light_energy = 0.8
 
@@ -654,146 +634,83 @@ text = "PRESS ANY KEY TO CONTINUE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BallerGame" parent="." unique_id=1868850384 instance=ExtResource("4_5qidj")]
+[node name="Games" parent="." unique_id=1868850384 instance=ExtResource("4_5qidj")]
 
 [node name="ArcadeMachines" type="Node3D" parent="." unique_id=1613119055]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1, 9)
 
-[node name="BallerArcade" parent="ArcadeMachines" unique_id=1615240521 node_paths=PackedStringArray("arcadeSubviewport") instance=ExtResource("3_ugu88")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1, -3)
-arcadeSubviewport = NodePath("../../BallerGame")
-
-[node name="BallerArcade2" parent="ArcadeMachines" unique_id=1844994167 node_paths=PackedStringArray("arcadeSubviewport") instance=ExtResource("3_ugu88")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 1, -5)
-arcadeSubviewport = NodePath("../../BallerGame")
-
 [node name="BluechArcade" parent="ArcadeMachines" unique_id=1591529630 instance=ExtResource("3_ugu88")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1, -3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99999964, 1, -6.9314156)
 gameLink = "https://store.steampowered.com/app/4765130/Bullet_Waste_The_Wastewalker/"
-
-[node name="BluechArcade2" parent="ArcadeMachines" unique_id=1043869423 instance=ExtResource("3_ugu88")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1, 1, -5)
-gameLink = "https://store.steampowered.com/app/4765130/Bullet_Waste_The_Wastewalker/"
+arcade_name = "Bulech"
 
 [node name="PayoutArcade" parent="ArcadeMachines" unique_id=1085666715 instance=ExtResource("3_ugu88")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4369532e-07, 1, -6.9314156)
 gameLink = "https://store.steampowered.com/app/3551680/Payout_Shop_Simulator/"
-
-[node name="PayoutArcade2" parent="ArcadeMachines" unique_id=1046765316 instance=ExtResource("3_ugu88")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1, -5)
-gameLink = "https://store.steampowered.com/app/3551680/Payout_Shop_Simulator/"
+arcade_name = "Payout"
 
 [node name="KiteSliderArcade" parent="ArcadeMachines" unique_id=1065503730 instance=ExtResource("3_ugu88")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, -3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0000004, 1, -6.9314156)
 interactionTextOverride = "Gdzie jest Kite Slider na itchu? Nie mogę znaleźć XD"
-
-[node name="KiteSliderArcade2" parent="ArcadeMachines" unique_id=28727367 instance=ExtResource("3_ugu88")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1, 1, -5)
-interactionTextOverride = "Gdzie jest Kite Slider na itchu? Nie mogę znaleźć XD"
+arcade_name = "Kite Slider"
 
 [node name="GTA67Arcade" parent="ArcadeMachines" unique_id=1122663069 instance=ExtResource("3_ugu88")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, -3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0000005, 1, -6.9314156)
 gameLink = "https://www.youtube.com/watch?v=DLzxrzFCyOs"
-
-[node name="BallerArcade7" parent="ArcadeMachines" unique_id=1297011651 node_paths=PackedStringArray("arcadeSubviewport") instance=ExtResource("3_ugu88")]
-transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -9.414213, 1, 0.41421318)
-arcadeSubviewport = NodePath("../../BallerGame")
+arcade_name = "GTA 67"
 
 [node name="BluechArcade7" parent="ArcadeMachines" unique_id=1021214980 instance=ExtResource("3_ugu88")]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -8.707107, 1, -0.2928934)
 gameLink = "https://store.steampowered.com/app/4765130/Bullet_Waste_The_Wastewalker/"
+arcade_name = "Bulech"
 
 [node name="PayoutArcade7" parent="ArcadeMachines" unique_id=1951134226 instance=ExtResource("3_ugu88")]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -8, 1, -1)
 gameLink = "https://store.steampowered.com/app/3551680/Payout_Shop_Simulator/"
+arcade_name = "Payout"
 
 [node name="KiteSliderArcade7" parent="ArcadeMachines" unique_id=2134371296 instance=ExtResource("3_ugu88")]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -7.2928934, 1, -1.7071066)
 interactionTextOverride = "Gdzie jest Kite Slider na itchu? Nie mogę znaleźć XD"
+arcade_name = "KiteSlider"
 
 [node name="GTA67Arcade7" parent="ArcadeMachines" unique_id=978719956 instance=ExtResource("3_ugu88")]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -6.5857863, 1, -2.4142132)
 gameLink = "https://www.youtube.com/watch?v=DLzxrzFCyOs"
-
-[node name="BallerArcade8" parent="ArcadeMachines" unique_id=1574039950 node_paths=PackedStringArray("arcadeSubviewport") instance=ExtResource("3_ugu88")]
-transform = Transform3D(0.7071067, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071067, 6.585787, 1, -2.4142132)
-arcadeSubviewport = NodePath("../../BallerGame")
+arcade_name = "GTA 67"
 
 [node name="BluechArcade8" parent="ArcadeMachines" unique_id=1670392591 instance=ExtResource("3_ugu88")]
 transform = Transform3D(0.7071067, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071067, 7.2928934, 1, -1.7071066)
 gameLink = "https://store.steampowered.com/app/4765130/Bullet_Waste_The_Wastewalker/"
+arcade_name = "Bulech"
 
 [node name="PayoutArcade8" parent="ArcadeMachines" unique_id=2098088175 instance=ExtResource("3_ugu88")]
 transform = Transform3D(0.7071067, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071067, 8, 1, -1)
 gameLink = "https://store.steampowered.com/app/3551680/Payout_Shop_Simulator/"
+arcade_name = "Payout"
 
 [node name="KiteSliderArcade8" parent="ArcadeMachines" unique_id=1406161859 instance=ExtResource("3_ugu88")]
 transform = Transform3D(0.7071067, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071067, 8.707107, 1, -0.2928934)
 interactionTextOverride = "Gdzie jest Kite Slider na itchu? Nie mogę znaleźć XD"
+arcade_name = "Kite Slider"
 
 [node name="GTA67Arcade8" parent="ArcadeMachines" unique_id=1828802799 instance=ExtResource("3_ugu88")]
 transform = Transform3D(0.7071067, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071067, 9.414213, 1, 0.41421413)
 gameLink = "https://www.youtube.com/watch?v=DLzxrzFCyOs"
+arcade_name = "GTA 67"
 
-[node name="GTA67Arcade2" parent="ArcadeMachines" unique_id=499664465 instance=ExtResource("3_ugu88")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2, 1, -5)
-gameLink = "https://www.youtube.com/watch?v=DLzxrzFCyOs"
+[node name="BallerArcade" parent="ArcadeMachines" unique_id=584867551 node_paths=PackedStringArray("arcadeSubviewport") instance=ExtResource("3_ugu88")]
+transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, -0.092104666, 1, 1.8912377)
+arcadeSubviewport = NodePath("../../Games")
+arcade_name = "Baller"
+playerName = "BallerPlayer"
+idleTexture = ExtResource("99_ballerjs")
 
-[node name="BallerArcade3" parent="ArcadeMachines" unique_id=90607378 node_paths=PackedStringArray("arcadeSubviewport") instance=ExtResource("3_ugu88")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.5, 1, 0)
-arcadeSubviewport = NodePath("../../BallerGame")
-
-[node name="BluechArcade3" parent="ArcadeMachines" unique_id=216620151 instance=ExtResource("3_ugu88")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.5, 1, 1)
-gameLink = "https://store.steampowered.com/app/4765130/Bullet_Waste_The_Wastewalker/"
-
-[node name="BluechArcade4" parent="ArcadeMachines" unique_id=1750576455 instance=ExtResource("3_ugu88")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.5, 1, 3)
-gameLink = "https://store.steampowered.com/app/4765130/Bullet_Waste_The_Wastewalker/"
-
-[node name="GTA67Arcade4" parent="ArcadeMachines" unique_id=1902653385 instance=ExtResource("3_ugu88")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.5, 1, 0)
-gameLink = "https://www.youtube.com/watch?v=DLzxrzFCyOs"
-
-[node name="BallerArcade5" parent="ArcadeMachines" unique_id=1856250633 node_paths=PackedStringArray("arcadeSubviewport") instance=ExtResource("3_ugu88")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.5, 1, 0)
-arcadeSubviewport = NodePath("../../BallerGame")
-
-[node name="BallerArcade6" parent="ArcadeMachines" unique_id=584867551 node_paths=PackedStringArray("arcadeSubviewport") instance=ExtResource("3_ugu88")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.5, 1, 4)
-arcadeSubviewport = NodePath("../../BallerGame")
-
-[node name="BluechArcade5" parent="ArcadeMachines" unique_id=1815326245 instance=ExtResource("3_ugu88")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.5, 1, 1)
-gameLink = "https://store.steampowered.com/app/4765130/Bullet_Waste_The_Wastewalker/"
-
-[node name="BluechArcade6" parent="ArcadeMachines" unique_id=1595371565 instance=ExtResource("3_ugu88")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.5, 1, 3)
-gameLink = "https://store.steampowered.com/app/4765130/Bullet_Waste_The_Wastewalker/"
-
-[node name="PayoutArcade5" parent="ArcadeMachines" unique_id=501785920 instance=ExtResource("3_ugu88")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.5, 1, 2)
-gameLink = "https://store.steampowered.com/app/3551680/Payout_Shop_Simulator/"
-
-[node name="PayoutArcade6" parent="ArcadeMachines" unique_id=1042782905 instance=ExtResource("3_ugu88")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.5, 1, 2)
-gameLink = "https://store.steampowered.com/app/3551680/Payout_Shop_Simulator/"
-
-[node name="KiteSliderArcade5" parent="ArcadeMachines" unique_id=120158228 instance=ExtResource("3_ugu88")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.5, 1, 3)
-interactionTextOverride = "Gdzie jest Kite Slider na itchu? Nie mogę znaleźć XD"
-
-[node name="KiteSliderArcade6" parent="ArcadeMachines" unique_id=1488413640 instance=ExtResource("3_ugu88")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.5, 1, 1)
-interactionTextOverride = "Gdzie jest Kite Slider na itchu? Nie mogę znaleźć XD"
-
-[node name="GTA67Arcade5" parent="ArcadeMachines" unique_id=1426786247 instance=ExtResource("3_ugu88")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.5, 1, 4)
-gameLink = "https://www.youtube.com/watch?v=DLzxrzFCyOs"
-
-[node name="GTA67Arcade6" parent="ArcadeMachines" unique_id=1789417713 instance=ExtResource("3_ugu88")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.5, 1, 0)
-gameLink = "https://www.youtube.com/watch?v=DLzxrzFCyOs"
+[node name="BoxerArcade" parent="ArcadeMachines" unique_id=665663550 node_paths=PackedStringArray("arcadeSubviewport") instance=ExtResource("3_ugu88")]
+transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.9659258, 1.5139467, 1, 1.8912377)
+arcadeSubviewport = NodePath("../../Games")
+arcade_name = "Boxer"
+playerName = "BoxerPlayer"
 
 [node name="Sidewalk" parent="." unique_id=1990940162 instance=ExtResource("27_sidewalk")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)

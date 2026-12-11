@@ -29,7 +29,7 @@ albedo_color = Color(0.29411766, 0.2627451, 0.3764706, 0.039215688)
 material = SubResource("StandardMaterial3D_egfnm")
 size = Vector2(500, 500)
 
-[node name="Node3D" type="Node3D" unique_id=304292554]
+[node name="Node3D2" type="Node3D" unique_id=304292554]
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1296881784]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -68.02042, -1.5)

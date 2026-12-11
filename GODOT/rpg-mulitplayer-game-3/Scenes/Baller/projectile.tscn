@@ -16,6 +16,8 @@ radius = 0.55
 radius = 0.51
 
 [node name="ProjectileBall" type="RigidBody3D" unique_id=1222932448 node_paths=PackedStringArray("player_col", "player_timer", "player_first_timer", "ball_col")]
+collision_layer = 16
+collision_mask = 31
 mass = 0.1
 physics_material_override = ExtResource("1_tl4hk")
 contact_monitor = true
@@ -34,6 +36,7 @@ mesh = SubResource("SphereMesh_at5ip")
 surface_material_override/0 = ExtResource("3_tl4hk")
 
 [node name="player_collision" type="Area3D" parent="." unique_id=1529708352]
+collision_mask = 4
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="player_collision" unique_id=1056888367]
 shape = SubResource("SphereShape3D_f8cdk")
@@ -47,6 +50,7 @@ wait_time = 0.2
 one_shot = true
 
 [node name="ball_collision" type="Area3D" parent="." unique_id=984455145]
+collision_mask = 17
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ball_collision" unique_id=2128812232]
 shape = SubResource("SphereShape3D_yr2qt")
