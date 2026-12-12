@@ -22,6 +22,8 @@ var view: SubViewport
 var viewCam: Camera3D
 
 func _ready():
+	add_to_group("arcades")
+	
 	if arcade_name:
 		$Box/Label3D.text = arcade_name
 	

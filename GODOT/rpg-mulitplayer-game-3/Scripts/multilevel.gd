@@ -14,6 +14,10 @@ func _ready():
 		level.get_node("BoxerEnd").level_completed.connect(next_level.bind("BoxerPlayer", "BoxerStart", i))
 		for box in get_boxes(level):
 			box_starts[box] = box.global_transform
+	
+	# ostatni poziom zamyka minigrę
+	levels[-1].get_node("BallerEnd").level_completed.connect(exit_arcade)
+	levels[-1].get_node("BoxerEnd").level_completed.connect(exit_arcade)
 
 func next_level(player_name, start_name, i):
 	if i + 1 >= levels.size():
@@ -52,3 +56,10 @@ func remove_balls(player):
 				if joint is Generic6DOFJoint3D and (joint.get_node_or_null(joint.node_a) == ball or joint.get_node_or_null(joint.node_b) == ball):
 					joint.queue_free()
 			ball.queue_free()
+
+func exit_arcade() -> void:
+	for arcade in get_tree().get_nodes_in_group("arcades"):
+		if arcade != null and arcade.player != null:
+			print("stopping arcade: ", arcade.name)
+			arcade.stopArcade()
+			break
