@@ -81,7 +81,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 	
-	# odbijanie się od powietrza # co to znaczy XD? 
+	# odbijanie się od powietrza # co to znaczy XD? # teleport z powrotem jak spadniesz pod mapę
 	if global_position.y < -10.0:
 		velocity = Vector3.ZERO
 		if start_point:

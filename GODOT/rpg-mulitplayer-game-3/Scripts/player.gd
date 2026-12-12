@@ -21,6 +21,8 @@ var gravity:Vector3 = Vector3(0,-12,0)
 @export var interactRaycast: RayCast3D
 @export var interactLabel: Label
 
+@export var start_point:Node3D
+
 @onready var snowballCrosshair: CanvasLayer = $SnowballCrosshair
 
 var snowClickRequested: bool = false
@@ -143,6 +145,13 @@ func _physics_process(delta: float) -> void:
 	if MouseCapture.checkWeb(delta):
 		SettingsMenu.open_menu(true)
 		return
+	
+	# odbijanie się od powietrza - teleport z powrotem jak spadniesz pod mapę
+	if global_position.y < -2.0:
+		velocity = Vector3.ZERO
+		if start_point:
+			global_position = start_point.global_position
+	
 	move(delta)
 	updateSnowballCharge(delta)
 	checkInteracting(delta)
