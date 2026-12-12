@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bwofsq6pfshjm"]
 
 [ext_resource type="Script" uid="uid://bwuf0xil0cwou" path="res://Scenes/Baller/boxer_end.gd" id="1_ymkt8"]
+[ext_resource type="AudioStream" uid="uid://cd3ahygxyyvtk" path="res://Sounds/boxer_finish.mp3" id="2_ymkt8"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0yik1"]
 albedo_color = Color(0.8130368, 0.04881104, 0.99999994, 1)
@@ -24,3 +25,7 @@ collision_mask = 8
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=879548584]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06011963, 0)
 shape = SubResource("CylinderShape3D_ymkt8")
+
+[node name="SFX_Box_Finish" type="AudioStreamPlayer" parent="." unique_id=48378333]
+stream = ExtResource("2_ymkt8")
+bus = &"SFX"

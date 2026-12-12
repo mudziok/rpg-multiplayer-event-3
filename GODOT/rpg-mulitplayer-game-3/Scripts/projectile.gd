@@ -9,6 +9,7 @@ extends RigidBody3D
 var fragile: bool = false
 
 @onready var sfx_ball_weld: AudioStreamPlayer = $SFX_ball_weld
+@onready var ball_weld_base_volume: float = sfx_ball_weld.volume_db
 
 var player:Node3D = null
 var fired:bool = false
@@ -61,6 +62,8 @@ func _weld_balls(body:Node3D):
 			joint_new.node_b = joint_new.get_path_to(body)
 		else:
 			if body.physics_material_override.bounce != 10:
+				sfx_ball_weld.volume_db = ball_weld_base_volume + randf_range(-2, 2)
+				sfx_ball_weld.pitch_scale = randf_range(0.7, 1.8)
 				sfx_ball_weld.play()
 				var dir:Vector3 = self.global_position.direction_to(body.global_position)
 				global_position = ( ( self.global_position + body.global_position ) * 0.5 ) - dir*0.45

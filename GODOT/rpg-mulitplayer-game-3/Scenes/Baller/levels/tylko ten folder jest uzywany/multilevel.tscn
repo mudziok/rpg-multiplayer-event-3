@@ -39,7 +39,7 @@ size = Vector3(7.4506836, 5.3012695, 1)
 script = ExtResource("1_hcudg")
 
 [node name="BoxerPlayer" parent="." unique_id=29763111 node_paths=PackedStringArray("start_point") instance=ExtResource("2_ai77r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.156514, 0, 22.135357)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.156514, 0, 22.135357)
 start_point = NodePath("../Level1/BoxerStart")
 
 [node name="BallerPlayer" parent="." unique_id=37705661 node_paths=PackedStringArray("start_point") instance=ExtResource("3_x8ety")]
@@ -66,10 +66,10 @@ data = {
 metadata/_editor_floor_ = Vector3(0, 7, 0)
 
 [node name="BallerStart" type="Node3D" parent="Level1" unique_id=445142867]
-transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 5.538071, -1.9073486e-06, 3.6485095)
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 5.538, 55.949, 3.649)
 
 [node name="BoxerStart" type="Node3D" parent="Level1" unique_id=637699346]
-transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 5.538071, -1.9073486e-06, 22.290983)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.538071, -1.9073486e-06, 22.290983)
 
 [node name="BoxerEnd" parent="Level1" unique_id=1300357796 instance=ExtResource("5_4xvab")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.745807, -1.9073486e-06, 26.500002)
@@ -93,10 +93,10 @@ data = {
 metadata/_editor_floor_ = Vector3(0, 6, 0)
 
 [node name="BallerStart" type="Node3D" parent="Level2" unique_id=1854525631]
-transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 5.5380707, -1.9073486e-06, 2.9185042)
+transform = Transform3D(-0.3255681, 0, -0.9455186, 0, 1, 0, 0.9455186, 0, -0.3255681, 5.538454, 7.247925e-05, 2.9188786)
 
 [node name="BoxerStart" type="Node3D" parent="Level2" unique_id=456103659]
-transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 5.538071, -1.9073486e-06, 22.290983)
+transform = Transform3D(-0.13225642, 0, 0.9912155, 0, 1, 0, -0.9912155, 0, -0.13225642, 5.538071, -1.9073486e-06, 22.290983)
 
 [node name="BoxerEnd" parent="Level2" unique_id=1660485119 instance=ExtResource("5_4xvab")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.003666, 1.9588127, 30.247406)
@@ -126,7 +126,7 @@ data = {
 metadata/_editor_floor_ = Vector3(0, 2, 0)
 
 [node name="BallerStart" type="Node3D" parent="Level3" unique_id=86977479]
-transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, -0.14125061, 0.61117554, 36.06534)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14125061, 0.61117554, 36.06534)
 
 [node name="BoxerStart" type="Node3D" parent="Level3" unique_id=2117727935]
 transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 7.73777, 0.37895203, 22.081987)
@@ -162,10 +162,10 @@ data = {
 metadata/_editor_floor_ = Vector3(0, 4, 0)
 
 [node name="BallerStart" type="Node3D" parent="Level4" unique_id=1079255811]
-transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, -0.14125061, 0.61117554, 36.06534)
+transform = Transform3D(0.85172695, 0, -0.5239859, 0, 1, 0, 0.5239859, 0, 0.85172695, -0.14125061, 0.61117554, 36.06534)
 
 [node name="BoxerStart" type="Node3D" parent="Level4" unique_id=464771119]
-transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, -0.024053574, 0.37895203, 16.311016)
+transform = Transform3D(0.087155804, 0, -0.9961947, 0, 1, 0, 0.9961947, 0, 0.087155804, -0.024053574, 0.37895203, 16.311016)
 
 [node name="BoxerEnd" parent="Level4" unique_id=1919421944 instance=ExtResource("5_4xvab")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.885275, 0.092933655, 35.90664)

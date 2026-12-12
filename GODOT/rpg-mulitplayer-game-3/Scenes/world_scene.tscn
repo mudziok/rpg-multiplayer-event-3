@@ -555,8 +555,13 @@ transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.70710
 [node name="BuildingWall_2m12" parent="ArcadeBuilding4" unique_id=147500293 instance=ExtResource("4_dpbhl")]
 transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, -9.5, 0, -10.5)
 
-[node name="Player" parent="." unique_id=37705661 instance=ExtResource("2_k1whg")]
+[node name="Player" parent="." unique_id=37705661 node_paths=PackedStringArray("start_point") instance=ExtResource("2_k1whg")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1, -13.44236)
+start_point = NodePath("start_point")
+
+[node name="start_point" type="Node3D" parent="Player" unique_id=669337998]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -4.973799e-14, 1, -14)
+top_level = true
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1501566627]
 transform = Transform3D(-0.70710677, 0.5, -0.50000006, 0, 0.7071068, 0.70710677, 0.7071068, 0.49999997, -0.5, 0, 2, -18.081896)
