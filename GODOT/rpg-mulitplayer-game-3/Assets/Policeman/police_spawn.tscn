@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://vdf4gxbhhtfo"]
+
+[ext_resource type="Script" uid="uid://io3kcicfnevx" path="res://Assets/Policeman/police_spawn.gd" id="1_tctig"]
+
+[node name="PoliceSpawn" type="Node3D" unique_id=1672339046 groups=["police_spawn"]]
+script = ExtResource("1_tctig")

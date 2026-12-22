@@ -18,7 +18,10 @@ shader_parameter/snow_tex = ExtResource("6_x3wgy")
 shader_parameter/strength = 0.0
 shader_parameter/color = Color(0.8, 0.8, 1, 1)
 
-[node name="Player" type="CharacterBody3D" unique_id=37705661 node_paths=PackedStringArray("head", "cameraHolder", "camera", "interactRaycast", "interactLabel")]
+[sub_resource type="SphereShape3D" id="SphereShape3D_tctig"]
+radius = 1.0
+
+[node name="Player" type="CharacterBody3D" unique_id=37705661 node_paths=PackedStringArray("head", "cameraHolder", "camera", "interactRaycast", "interactLabel") groups=["player"]]
 script = ExtResource("1_fgilr")
 head = NodePath("Head")
 cameraHolder = NodePath("Head/CameraHolder")
@@ -94,3 +97,36 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=662791258]
+
+[node name="PoliceOverlay" type="ColorRect" parent="CanvasLayer2" unique_id=2084036813]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="StarContainer" type="HBoxContainer" parent="CanvasLayer2/PoliceOverlay" unique_id=1923136937]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 32.0
+offset_right = 20.0
+offset_bottom = 72.0
+grow_horizontal = 2
+alignment = 1
+
+[node name="PoliceArea" type="Area3D" parent="." unique_id=127753859]
+unique_name_in_owner = true
+collision_layer = 128
+collision_mask = 128
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PoliceArea" unique_id=646294629]
+shape = SubResource("SphereShape3D_tctig")

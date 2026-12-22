@@ -16,13 +16,13 @@
 [ext_resource type="PackedScene" uid="uid://lroviu2e1hce" path="res://Assets/BuildingParts/Building_Wall_2m_LargeWindow_Bottom.tscn" id="12_lrk4t"]
 [ext_resource type="PackedScene" uid="uid://cno56a01y55o5" path="res://Assets/NeonSigns/arcade_neon_sign.glb" id="12_mpsdb"]
 [ext_resource type="PackedScene" uid="uid://pj04xk7vu7vr" path="res://Assets/BuildingParts/Building_Wall_2m_LargeWindow_Top.tscn" id="13_6feye"]
+[ext_resource type="PackedScene" uid="uid://x2eblpfd3tvm" path="res://Assets/Money/money.tscn" id="15_pjg2s"]
 [ext_resource type="PackedScene" uid="uid://bledl6k2pbej7" path="res://Scenes/blackjack_table.tscn" id="18_pftod"]
 [ext_resource type="PackedScene" uid="uid://ono2sa4ivn8c" path="res://Assets/BuildingParts/Street_Lamp.tscn" id="19_1r8y1"]
 [ext_resource type="PackedScene" uid="uid://bc2s8mp0gf01h" path="res://Assets/BuildingParts/Building_Addon_Banner_Cyan.tscn" id="20_cmwhy"]
 [ext_resource type="Script" uid="uid://dramvp607q8wp" path="res://Scripts/lockpicking_game.gd" id="20_ts8ld"]
 [ext_resource type="PackedScene" uid="uid://dkk12uajaem5b" path="res://Assets/BuildingParts/Building_Addon_Banner_Casyno.tscn" id="21_ivfjp"]
 [ext_resource type="PackedScene" uid="uid://clqp0vonv74n7" path="res://Scenes/Skyrim/lockpicking.tscn" id="21_ts8ld"]
-[ext_resource type="PackedScene" uid="uid://dws28ijss8eyh" path="res://Assets/BuildingParts/Building_Addon_Banner_Pink.tscn" id="21_yt7c5"]
 [ext_resource type="Material" uid="uid://blo3saqg14cev" path="res://Assets/snow.tres" id="22_7d13l"]
 [ext_resource type="PackedScene" uid="uid://cq00ipn1po30o" path="res://Assets/BuildingParts/Street_ChristmasLights.tscn" id="23_dod1m"]
 [ext_resource type="AudioStream" uid="uid://c8e6n5x5odnb3" path="res://Sounds/new_audio_stream_wav.tres" id="23_kbi8e"]
@@ -33,8 +33,11 @@
 [ext_resource type="PackedScene" uid="uid://bdn4eg4xuygrd" path="res://Assets/BuildingParts/Building_Addon_Banner_Casino.tscn" id="28_mp1t7"]
 [ext_resource type="PackedScene" uid="uid://txnqstg3l3t7" path="res://Assets/CasinoAssets/Guard/guard.tscn" id="29_mp1t7"]
 [ext_resource type="PackedScene" uid="uid://df1jx0eiy0g2h" path="res://Assets/CasinoAssets/Wheelspin/wheelSpin.tscn" id="30_7rv7f"]
+[ext_resource type="PackedScene" uid="uid://dyclrtppq5rho" path="res://Assets/building_addon_banner_bank.tscn" id="30_kgbwo"]
 [ext_resource type="PackedScene" uid="uid://btds462uljlwo" path="res://Assets/NeonSigns/casino_neon_sign.glb" id="34_7jvnk"]
 [ext_resource type="PackedScene" uid="uid://djyct8c6mojqn" path="res://Scenes/secret.tscn" id="36_cedgx"]
+[ext_resource type="PackedScene" uid="uid://cbipb000hft8n" path="res://Assets/EvilEyes/evil_eyes.tscn" id="37_4ewx1"]
+[ext_resource type="PackedScene" uid="uid://vdf4gxbhhtfo" path="res://Assets/Policeman/police_spawn.tscn" id="39_pjg2s"]
 [ext_resource type="Texture2D" uid="uid://bvsntsr47o548" path="res://Assets/Sprites/Baller_jumpscare.png" id="99_ballerjs"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_road"]
@@ -136,6 +139,24 @@ quote = "Bajo jajo, bajo jajo"
 author = "nieznany kierowca"
 metadata/_custom_type_script = "uid://ctq5nvqfcbcvp"
 
+[sub_resource type="Resource" id="Resource_msrhy"]
+script = ExtResource("6_wytah")
+quote = "\"What?\""
+author = "Joe"
+metadata/_custom_type_script = "uid://ctq5nvqfcbcvp"
+
+[sub_resource type="Resource" id="Resource_pjg2s"]
+script = ExtResource("6_wytah")
+quote = "Programista instaluje Ubuntu, trzeciego dnia zastaje pusty grub"
+author = "John Linux"
+metadata/_custom_type_script = "uid://ctq5nvqfcbcvp"
+
+[sub_resource type="Resource" id="Resource_s4684"]
+script = ExtResource("6_wytah")
+quote = "My code is as clean as my room"
+author = "From my heart"
+metadata/_custom_type_script = "uid://ctq5nvqfcbcvp"
+
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yt7c5"]
 lifetime_randomness = 1.0
 emission_shape = 3
@@ -186,6 +207,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
 
 [node name="Building_Ceiling2" parent="ArcadeBuilding" unique_id=1752983263 instance=ExtResource("4_12jfq")]
 transform = Transform3D(-0.0073916675, 0, -0.9999727, 0, 1, 0, 0.9999727, 0, -0.0073916675, 15.204284, 3.8229618, 14.678128)
+
+[node name="Building_Ceiling3" parent="ArcadeBuilding" unique_id=426515342 instance=ExtResource("4_12jfq")]
+transform = Transform3D(-0.9999727, 0, 0.007391711, 0, 1, 0, -0.007391711, 0, -0.9999727, 0.036059793, 3.8229618, 29.360645)
 
 [node name="Foundation2" type="MeshInstance3D" parent="ArcadeBuilding" unique_id=1853739686]
 transform = Transform3D(5.2, 0, 0, 0, 2.1, 0, 0, 0, 1.1, 0, 5, 0)
@@ -331,91 +355,146 @@ light_energy = 2.5
 [node name="arcade_neon_sign" parent="ArcadeBuilding" unique_id=1503936995 instance=ExtResource("12_mpsdb")]
 transform = Transform3D(1.1499892, -0.004956297, 0.0002513592, -5.092263e-09, -0.0582487, -1.1485238, 0.0049626664, 1.1485132, -0.05824816, -2.3082864, 4.0886426, 0.6889966)
 
-[node name="ArcadeBuilding2" type="Node3D" parent="." unique_id=1700193461]
+[node name="BankBuilding" type="Node3D" parent="." unique_id=1700193461]
 transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 0, 1, -30)
 
-[node name="Building_Foundation" parent="ArcadeBuilding2" unique_id=391761119 instance=ExtResource("3_khjn2")]
+[node name="Building_Foundation" parent="BankBuilding" unique_id=391761119 instance=ExtResource("3_khjn2")]
 
-[node name="BuildingWall_2m17" parent="ArcadeBuilding2" unique_id=733822852 instance=ExtResource("4_dpbhl")]
+[node name="BuildingWall_2m17" parent="BankBuilding" unique_id=733822852 instance=ExtResource("4_dpbhl")]
 transform = Transform3D(0.9999999, 0, 1.4901161e-07, 0, 1, 0, -1.4901161e-07, 0, 0.9999999, 0, 4, 0)
 
-[node name="BuildingWall_2m18" parent="ArcadeBuilding2" unique_id=1351335538 instance=ExtResource("4_dpbhl")]
+[node name="BuildingWall_2m18" parent="BankBuilding" unique_id=1351335538 instance=ExtResource("4_dpbhl")]
 transform = Transform3D(0.9999999, 0, 1.4901161e-07, 0, 1, 0, -1.4901161e-07, 0, 0.9999999, 0, 8, 0)
 
-[node name="BuildingWall_2m" parent="ArcadeBuilding2" unique_id=1446161339 instance=ExtResource("5_n2p7l")]
+[node name="BuildingWall_2m" parent="BankBuilding" unique_id=1446161339 instance=ExtResource("5_n2p7l")]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 3.5, 0, -1.5)
 
-[node name="BuildingWall_2m4" parent="ArcadeBuilding2" unique_id=478765943 instance=ExtResource("5_n2p7l")]
+[node name="BuildingWall_2m4" parent="BankBuilding" unique_id=478765943 instance=ExtResource("5_n2p7l")]
 transform = Transform3D(0.7071067, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071067, -3.5, 0, -1.5)
 
-[node name="BuildingWall_2m5" parent="ArcadeBuilding2" unique_id=1081749827 instance=ExtResource("5_n2p7l")]
+[node name="BuildingWall_2m5" parent="BankBuilding" unique_id=1081749827 instance=ExtResource("5_n2p7l")]
 transform = Transform3D(0.7071067, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071067, -6.5, 0, -4.5)
 
-[node name="BuildingWall_2m6" parent="ArcadeBuilding2" unique_id=43536359 instance=ExtResource("5_n2p7l")]
+[node name="BuildingWall_2m6" parent="BankBuilding" unique_id=43536359 instance=ExtResource("5_n2p7l")]
 transform = Transform3D(0.7071067, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071067, -9.5, 0, -7.5)
 
-[node name="BuildingWall_2m2" parent="ArcadeBuilding2" unique_id=1044644525 instance=ExtResource("5_n2p7l")]
+[node name="BuildingWall_2m2" parent="BankBuilding" unique_id=1044644525 instance=ExtResource("5_n2p7l")]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 6.5, 0, -4.5)
 
-[node name="BuildingWall_2m3" parent="ArcadeBuilding2" unique_id=1042005573 instance=ExtResource("5_n2p7l")]
+[node name="BuildingWall_2m3" parent="BankBuilding" unique_id=1042005573 instance=ExtResource("5_n2p7l")]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 9.5, 0, -7.5)
 
-[node name="BuildingWall_2m_LargeWindow_Bottom" parent="ArcadeBuilding2" unique_id=1372584368 instance=ExtResource("12_lrk4t")]
+[node name="BuildingWall_2m_LargeWindow_Bottom" parent="BankBuilding" unique_id=1372584368 instance=ExtResource("12_lrk4t")]
 transform = Transform3D(0.70710677, 0, -0.70710665, 0, 1, 0, 0.70710665, 0, 0.70710677, -3.5, 4, -1.5)
 
-[node name="BuildingWall_2m_LargeWindow_Bottom3" parent="ArcadeBuilding2" unique_id=2093305667 instance=ExtResource("12_lrk4t")]
+[node name="BuildingWall_2m_LargeWindow_Bottom3" parent="BankBuilding" unique_id=2093305667 instance=ExtResource("12_lrk4t")]
 transform = Transform3D(0.70710677, 0, -0.70710665, 0, 1, 0, 0.70710665, 0, 0.70710677, -6.5, 4, -4.5)
 
-[node name="BuildingWall_2m_LargeWindow_Bottom4" parent="ArcadeBuilding2" unique_id=1826779411 instance=ExtResource("12_lrk4t")]
+[node name="BuildingWall_2m_LargeWindow_Bottom4" parent="BankBuilding" unique_id=1826779411 instance=ExtResource("12_lrk4t")]
 transform = Transform3D(0.70710677, 0, -0.70710665, 0, 1, 0, 0.70710665, 0, 0.70710677, -9.5, 4, -7.5)
 
-[node name="BuildingWall_2m_LargeWindow_Bottom5" parent="ArcadeBuilding2" unique_id=1787479547 instance=ExtResource("12_lrk4t")]
+[node name="BuildingWall_2m_LargeWindow_Bottom5" parent="BankBuilding" unique_id=1787479547 instance=ExtResource("12_lrk4t")]
 transform = Transform3D(0.7071066, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071066, 3.5, 4, -1.5)
 
-[node name="BuildingWall_2m_LargeWindow_Bottom6" parent="ArcadeBuilding2" unique_id=998441207 instance=ExtResource("12_lrk4t")]
+[node name="BuildingWall_2m_LargeWindow_Bottom6" parent="BankBuilding" unique_id=998441207 instance=ExtResource("12_lrk4t")]
 transform = Transform3D(0.7071066, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071066, 6.5, 4, -4.5)
 
-[node name="BuildingWall_2m_LargeWindow_Bottom7" parent="ArcadeBuilding2" unique_id=1881104054 instance=ExtResource("12_lrk4t")]
+[node name="BuildingWall_2m_LargeWindow_Bottom7" parent="BankBuilding" unique_id=1881104054 instance=ExtResource("12_lrk4t")]
 transform = Transform3D(0.7071066, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071066, 9.5, 4, -7.5)
 
-[node name="BuildingWall_2m_LargeWindow_Bottom2" parent="ArcadeBuilding2" unique_id=757761497 instance=ExtResource("13_6feye")]
+[node name="BuildingWall_2m_LargeWindow_Bottom2" parent="BankBuilding" unique_id=757761497 instance=ExtResource("13_6feye")]
 transform = Transform3D(0.70710677, 0, -0.70710665, 0, 1, 0, 0.70710665, 0, 0.70710677, -3.5, 8, -1.5)
 
-[node name="BuildingWall_2m_LargeWindow_Bottom8" parent="ArcadeBuilding2" unique_id=275788682 instance=ExtResource("13_6feye")]
+[node name="BuildingWall_2m_LargeWindow_Bottom8" parent="BankBuilding" unique_id=275788682 instance=ExtResource("13_6feye")]
 transform = Transform3D(0.70710677, 0, -0.70710665, 0, 1, 0, 0.70710665, 0, 0.70710677, -6.5, 8, -4.5)
 
-[node name="BuildingWall_2m_LargeWindow_Bottom9" parent="ArcadeBuilding2" unique_id=1902979676 instance=ExtResource("13_6feye")]
+[node name="BuildingWall_2m_LargeWindow_Bottom9" parent="BankBuilding" unique_id=1902979676 instance=ExtResource("13_6feye")]
 transform = Transform3D(0.70710677, 0, -0.70710665, 0, 1, 0, 0.70710665, 0, 0.70710677, -9.5, 8, -7.5)
 
-[node name="BuildingWall_2m_LargeWindow_Bottom10" parent="ArcadeBuilding2" unique_id=1808786578 instance=ExtResource("13_6feye")]
+[node name="BuildingWall_2m_LargeWindow_Bottom10" parent="BankBuilding" unique_id=1808786578 instance=ExtResource("13_6feye")]
 transform = Transform3D(0.7071066, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071066, 3.5, 8, -1.5)
 
-[node name="BuildingWall_2m_LargeWindow_Bottom11" parent="ArcadeBuilding2" unique_id=1806148375 instance=ExtResource("13_6feye")]
+[node name="BuildingWall_2m_LargeWindow_Bottom11" parent="BankBuilding" unique_id=1806148375 instance=ExtResource("13_6feye")]
 transform = Transform3D(0.7071066, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071066, 6.5, 8, -4.5)
 
-[node name="BuildingWall_2m_LargeWindow_Bottom12" parent="ArcadeBuilding2" unique_id=603767413 instance=ExtResource("13_6feye")]
+[node name="BuildingWall_2m_LargeWindow_Bottom12" parent="BankBuilding" unique_id=603767413 instance=ExtResource("13_6feye")]
 transform = Transform3D(0.7071066, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071066, 9.5, 8, -7.5)
 
-[node name="BuildingWall_2m7" parent="ArcadeBuilding2" unique_id=907541885 instance=ExtResource("4_dpbhl")]
+[node name="BuildingWall_2m7" parent="BankBuilding" unique_id=907541885 instance=ExtResource("4_dpbhl")]
 transform = Transform3D(-0.70710677, 0, 0.70710665, 0, 1, 0, -0.70710665, 0, -0.70710677, 9.5, 0, -10.5)
 
-[node name="BuildingWall_2m8" parent="ArcadeBuilding2" unique_id=1310703859 instance=ExtResource("4_dpbhl")]
+[node name="BuildingWall_2m8" parent="BankBuilding" unique_id=1310703859 instance=ExtResource("4_dpbhl")]
 transform = Transform3D(-0.70710677, 0, 0.70710665, 0, 1, 0, -0.70710665, 0, -0.70710677, 6.5, 0, -13.5)
 
-[node name="BuildingWall_2m9" parent="ArcadeBuilding2" unique_id=1310812147 instance=ExtResource("4_dpbhl")]
+[node name="BuildingWall_2m9" parent="BankBuilding" unique_id=1310812147 instance=ExtResource("4_dpbhl")]
 transform = Transform3D(-0.70710677, 0, 0.70710665, 0, 1, 0, -0.70710665, 0, -0.70710677, 3.5, 0, -16.5)
 
-[node name="BuildingWall_2m10" parent="ArcadeBuilding2" unique_id=792432664 instance=ExtResource("4_dpbhl")]
+[node name="BuildingWall_2m10" parent="BankBuilding" unique_id=792432664 instance=ExtResource("4_dpbhl")]
 transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, -3.5, 0, -16.5)
 
-[node name="BuildingWall_2m13" parent="ArcadeBuilding2" unique_id=1949653748 instance=ExtResource("4_dpbhl")]
+[node name="BuildingWall_2m13" parent="BankBuilding" unique_id=1949653748 instance=ExtResource("4_dpbhl")]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, -18)
 
-[node name="BuildingWall_2m11" parent="ArcadeBuilding2" unique_id=1318501188 instance=ExtResource("4_dpbhl")]
+[node name="BuildingWall_2m11" parent="BankBuilding" unique_id=1318501188 instance=ExtResource("4_dpbhl")]
 transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, -6.5, 0, -13.5)
 
-[node name="BuildingWall_2m12" parent="ArcadeBuilding2" unique_id=1531747061 instance=ExtResource("4_dpbhl")]
+[node name="BuildingWall_2m12" parent="BankBuilding" unique_id=1531747061 instance=ExtResource("4_dpbhl")]
 transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, -9.5, 0, -10.5)
+
+[node name="Node3D" type="Node3D" parent="BankBuilding" unique_id=1499364261]
+transform = Transform3D(0.035624903, -0.019833414, 0.9991685, 0.0024859908, 0.9998017, 0.019757347, -0.9993623, 0.0017800743, 0.035667147, -2.2584302, 0.59522486, 1.0118504)
+
+[node name="Text7" type="Label3D" parent="BankBuilding/Node3D" unique_id=102388098]
+transform = Transform3D(-2.0861626e-07, 1.6858743e-07, -1.0000004, 6.165574e-08, 1, 2.1796554e-07, 1.0000001, -4.214685e-08, -1.7881393e-07, -0.10611239, 3.9766078, 0.90106964)
+modulate = Color(0, 1, 0.1764706, 1)
+text = "$"
+font_size = 160
+outline_size = 80
+
+[node name="Text8" type="Label3D" parent="BankBuilding/Node3D" unique_id=1766649022]
+transform = Transform3D(-2.0861626e-07, 1.6858743e-07, -1.0000004, 6.165574e-08, 1, 2.1796554e-07, 1.0000001, -4.214685e-08, -1.7881393e-07, -0.10611248, 3.7277002, 1.4192135)
+modulate = Color(0, 1, 0.1764706, 1)
+text = "B"
+font_size = 160
+outline_size = 80
+
+[node name="Text9" type="Label3D" parent="BankBuilding/Node3D" unique_id=756579011]
+transform = Transform3D(-2.0861626e-07, 1.6858743e-07, -1.0000004, 6.165574e-08, 1, 2.1796554e-07, 1.0000001, -4.214685e-08, -1.7881393e-07, -0.10611306, 3.7275467, 2.0091152)
+modulate = Color(0, 1, 0.1764706, 1)
+text = "A"
+font_size = 160
+outline_size = 80
+
+[node name="Text10" type="Label3D" parent="BankBuilding/Node3D" unique_id=1686918123]
+transform = Transform3D(-2.0861626e-07, 1.6858743e-07, -1.0000004, 6.165574e-08, 1, 2.1796554e-07, 1.0000001, -4.214685e-08, -1.7881393e-07, -0.10611316, 3.7477355, 2.5581284)
+modulate = Color(0, 1, 0.1764706, 1)
+text = "N"
+font_size = 160
+outline_size = 80
+
+[node name="Text11" type="Label3D" parent="BankBuilding/Node3D" unique_id=1588823456]
+transform = Transform3D(-2.0522081e-07, 1.3429712e-07, -1.0000004, -0.19611768, 0.98058033, 2.1451098e-07, 0.98058045, 0.19611767, -1.3598998e-07, -0.106113255, 3.6194906, 3.0999603)
+modulate = Color(0, 1, 0.1764706, 1)
+text = "K"
+font_size = 160
+outline_size = 80
+
+[node name="Text12" type="Label3D" parent="BankBuilding/Node3D" unique_id=2046947877]
+transform = Transform3D(-2.0589935e-07, 1.9929084e-07, -1.0000004, 0.17560306, 0.98446107, 2.1388173e-07, 0.9844612, -0.17560303, -2.1702769e-07, -0.10611335, 3.762599, 3.6724396)
+modulate = Color(0, 1, 0.1764706, 1)
+text = "$"
+font_size = 160
+outline_size = 80
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="BankBuilding/Node3D" unique_id=224352237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15000057, 3.5584621, 3.2877522)
+light_color = Color(0, 0.8745098, 0.4117647, 1)
+light_energy = 5.0
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="BankBuilding/Node3D" unique_id=1169390087]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -0.15, 3.5, 1.414)
+light_color = Color(0, 0.8745098, 0.4117647, 1)
+light_energy = 5.0
 
 [node name="ArcadeBuilding3" type="Node3D" parent="." unique_id=891024885]
 transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 15, 1, -15)
@@ -611,6 +690,138 @@ transform = Transform3D(-3.059797e-07, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 
 [node name="Building_Lamp4" parent="CasinoBuilding4/Building_Lamp4" unique_id=1497470104 instance=ExtResource("11_827co")]
 transform = Transform3D(-4.371138e-08, 1, 0, -1, -4.371138e-08, 0, 0, 4.2351647e-22, 1, 0.64595985, -3.8309097, 0.02983284)
 
+[node name="Building_Lamp5" parent="CasinoBuilding4/Building_Lamp4" unique_id=1737771150 instance=ExtResource("11_827co")]
+transform = Transform3D(-4.371138e-08, 1, 0, -1, -4.371138e-08, 0, 0, 4.2351647e-22, 1, -2.1879597, -6.773057, 0.029832363)
+
+[node name="Building_Lamp6" parent="CasinoBuilding4/Building_Lamp4" unique_id=1055567909 instance=ExtResource("11_827co")]
+transform = Transform3D(-4.371138e-08, 1, 0, -1, -4.371138e-08, 0, 0, 4.2351647e-22, 1, -7.214283, -5.1329536, 0.029832363)
+
+[node name="Building_Lamp7" parent="CasinoBuilding4/Building_Lamp4" unique_id=2058762066 instance=ExtResource("11_827co")]
+transform = Transform3D(0.5454569, 0.8381388, -2.384268e-08, -0.8381388, 0.5454569, -7.0751796e-09, 7.075183e-09, 2.3842682e-08, 1, -8.018295, 1.5467968, 0.029831886)
+
+[node name="Building_Lamp8" parent="CasinoBuilding4/Building_Lamp4" unique_id=1953870238 instance=ExtResource("11_827co")]
+transform = Transform3D(0.5454569, 0.8381388, -2.384268e-08, -0.8381388, 0.5454569, -7.0751796e-09, 7.0751867e-09, 2.3842684e-08, 1, -4.598423, 2.7390194, 0.029831886)
+
+[node name="Building_Lamp9" parent="CasinoBuilding4/Building_Lamp4" unique_id=1661639751 instance=ExtResource("11_827co")]
+transform = Transform3D(0.5454569, 0.8381388, -2.384268e-08, -0.8381388, 0.5454569, -7.0751796e-09, 7.07519e-09, 2.3842686e-08, 1, -4.7978077, -1.1722975, 0.02983141)
+
+[node name="Building_Lamp10" parent="CasinoBuilding4/Building_Lamp4" unique_id=1397956412 instance=ExtResource("11_827co")]
+transform = Transform3D(0.5454569, 0.8381388, -2.384268e-08, -0.8381388, 0.5454569, -7.0751796e-09, 7.0751973e-09, 2.384269e-08, 1, 17.87671, 28.17494, 0.029831886)
+
+[node name="Building_Lamp11" parent="CasinoBuilding4/Building_Lamp4" unique_id=1380471364 instance=ExtResource("11_827co")]
+transform = Transform3D(0.5454569, 0.8381388, -2.384268e-08, -0.8381388, 0.5454569, -7.0751796e-09, 7.075201e-09, 2.3842691e-08, 1, 14.610109, 22.667875, 0.02983141)
+
+[node name="Building_Lamp12" parent="CasinoBuilding4/Building_Lamp4" unique_id=792813827 instance=ExtResource("11_827co")]
+transform = Transform3D(0.5454569, 0.8381388, -2.384268e-08, -0.8381388, 0.5454569, -7.0751796e-09, 7.0752044e-09, 2.3842693e-08, 1, 19.399723, 18.66892, 0.029830933)
+
+[node name="Building_Lamp13" parent="CasinoBuilding4/Building_Lamp4" unique_id=824452665 instance=ExtResource("11_827co")]
+transform = Transform3D(0.5454569, 0.8381388, -2.384268e-08, -0.8381388, 0.5454569, -7.0751796e-09, 7.075208e-09, 2.3842695e-08, 1, 24.964113, 23.790918, 0.029830933)
+
+[node name="Money" parent="CasinoBuilding4/Building_Lamp4" unique_id=1638102003 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 20.298025, 29.806067, -2.797915)
+
+[node name="Money2" parent="CasinoBuilding4/Building_Lamp4" unique_id=726329775 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 21.121431, 27.859835, -2.7979152)
+
+[node name="Money3" parent="CasinoBuilding4/Building_Lamp4" unique_id=2083593918 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 18.726076, 28.084398, -2.7979155)
+
+[node name="Money4" parent="CasinoBuilding4/Building_Lamp4" unique_id=675305012 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 16.405565, 26.811861, -2.7979157)
+
+[node name="Money5" parent="CasinoBuilding4/Building_Lamp4" unique_id=189264813 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 19.100351, 26.43759, -2.797916)
+
+[node name="Money6" parent="CasinoBuilding4/Building_Lamp4" unique_id=549075906 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 21.04658, 24.341646, -2.7979164)
+
+[node name="Money7" parent="CasinoBuilding4/Building_Lamp4" unique_id=1483352727 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 24.11564, 25.01534, -2.7979164)
+
+[node name="Money8" parent="CasinoBuilding4/Building_Lamp4" unique_id=1282338099 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 23.36709, 22.02114, -2.797917)
+
+[node name="Money9" parent="CasinoBuilding4/Building_Lamp4" unique_id=1772787197 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 25.76245, 22.919401, -2.7979171)
+
+[node name="Money10" parent="CasinoBuilding4/Building_Lamp4" unique_id=988463959 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 27.858395, 21.497156, -2.7979174)
+
+[node name="Money11" parent="CasinoBuilding4/Building_Lamp4" unique_id=748759925 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 26.286438, 20.149763, -2.7979178)
+
+[node name="Money12" parent="CasinoBuilding4/Building_Lamp4" unique_id=379392566 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 22.244268, 19.62578, -2.7979183)
+
+[node name="Money34" parent="CasinoBuilding4/Building_Lamp4" unique_id=1726260887 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 23.564465, 18.596552, -2.7979188)
+
+[node name="Money35" parent="CasinoBuilding4/Building_Lamp4" unique_id=105629000 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 21.696756, 18.138552, -2.7979188)
+
+[node name="Money13" parent="CasinoBuilding4/Building_Lamp4" unique_id=1938737805 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 20.22318, 21.796576, -2.7979186)
+
+[node name="Money14" parent="CasinoBuilding4/Building_Lamp4" unique_id=1159310123 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 18.127245, 24.042227, -2.7979188)
+
+[node name="Money15" parent="CasinoBuilding4/Building_Lamp4" unique_id=830791023 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 16.63014, 26.437586, -2.7979188)
+
+[node name="Money16" parent="CasinoBuilding4/Building_Lamp4" unique_id=1635966130 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 14.83362, 23.81766, -2.7979193)
+
+[node name="Money17" parent="CasinoBuilding4/Building_Lamp4" unique_id=1470734331 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 18.50152, 21.497156, -2.7979195)
+
+[node name="Money18" parent="CasinoBuilding4/Building_Lamp4" unique_id=1219217476 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 19.699194, 19.62578, -2.7979198)
+
+[node name="Money19" parent="CasinoBuilding4/Building_Lamp4" unique_id=1856021197 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 12.288549, 22.47027, -2.79792)
+
+[node name="Money20" parent="CasinoBuilding4/Building_Lamp4" unique_id=1047621636 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 15.207895, 20.449186, -2.7979202)
+
+[node name="Money29" parent="CasinoBuilding4/Building_Lamp4" unique_id=184229218 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 15.584702, 18.21179, -2.7979207)
+
+[node name="Money30" parent="CasinoBuilding4/Building_Lamp4" unique_id=692792799 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 16.579214, 21.177683, -2.7979207)
+
+[node name="Money31" parent="CasinoBuilding4/Building_Lamp4" unique_id=2099602115 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 13.6003895, 19.979692, -2.7979212)
+
+[node name="Money32" parent="CasinoBuilding4/Building_Lamp4" unique_id=919566674 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 12.70829, 24.170027, -2.7979212)
+
+[node name="Money33" parent="CasinoBuilding4/Building_Lamp4" unique_id=504390127 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 19.87695, 23.766352, -2.7979212)
+
+[node name="Money21" parent="CasinoBuilding4/Building_Lamp4" unique_id=798238128 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 17.303839, 18.802374, -2.7979207)
+
+[node name="Money22" parent="CasinoBuilding4/Building_Lamp4" unique_id=368351884 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 11.689711, 19.62578, -2.7979207)
+
+[node name="Money23" parent="CasinoBuilding4/Building_Lamp4" unique_id=628065637 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 13.710799, 17.754404, -2.7979212)
+
+[node name="Money24" parent="CasinoBuilding4/Building_Lamp4" unique_id=309691043 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 20.748728, 16.021387, -2.7979217)
+
+[node name="Money25" parent="CasinoBuilding4/Building_Lamp4" unique_id=1182494002 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 18.490479, 18.743757, -2.797922)
+
+[node name="Money26" parent="CasinoBuilding4/Building_Lamp4" unique_id=2051125363 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 19.774057, 15.359041, -2.797922)
+
+[node name="Money27" parent="CasinoBuilding4/Building_Lamp4" unique_id=1995254398 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 17.528408, 15.583609, -2.7979221)
+
+[node name="Money28" parent="CasinoBuilding4/Building_Lamp4" unique_id=471749798 instance=ExtResource("15_pjg2s")]
+transform = Transform3D(1, 4.2351647e-22, 8.742278e-08, 8.742278e-08, -4.371139e-08, -1, 3.821371e-15, 1, -4.371139e-08, 17.528408, 15.583609, -2.7979221)
+
 [node name="Building_Lamp5" parent="CasinoBuilding4" unique_id=873501349 instance=ExtResource("11_827co")]
 transform = Transform3D(-3.059797e-07, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 3.059797e-07, 1.3374798e-14, 0.3065796, 3.797916, -13.725633)
 
@@ -638,13 +849,34 @@ player = NodePath("../../Player")
 boxContainer = NodePath("../../ProjectileContainer")
 
 [node name="WheelSpin" parent="CasinoBuilding4" unique_id=2024974717 instance=ExtResource("30_7rv7f")]
-transform = Transform3D(2.2594085, 0, -0.11464487, 0, 2.2623153, 0, 0.11464487, 0, 2.2594085, 1.480401, 1.2233052, -5.0160704)
+transform = Transform3D(1.2616035, 0, 1.8778782, 0, 2.2623153, 0, -1.8778782, 0, 1.2616035, -3.5623722, 1.2233052, -13.398057)
+
+[node name="WheelSpin2" parent="CasinoBuilding4" unique_id=834886794 instance=ExtResource("30_7rv7f")]
+transform = Transform3D(1.4477583, 0, 1.7384088, 0, 2.262315, 0, -1.7384088, 0, 1.4477583, -5.0458803, 1.2233052, -11.427037)
+
+[node name="WheelSpin3" parent="CasinoBuilding4" unique_id=1009065548 instance=ExtResource("30_7rv7f")]
+transform = Transform3D(1.4981987, 0, -1.6951312, 0, 2.262315, 0, 1.6951312, 0, 1.4981987, 2.8992453, 1.118268, -13.046348)
+
+[node name="WheelSpin4" parent="CasinoBuilding4" unique_id=125061300 instance=ExtResource("30_7rv7f")]
+transform = Transform3D(-1.6638298, 0, -1.5328859, 0, 2.262315, 0, 1.5328859, 0, -1.6638298, 5.4385366, 1.118268, -5.5750933)
+
+[node name="WheelSpin5" parent="CasinoBuilding4" unique_id=86778230 instance=ExtResource("30_7rv7f")]
+transform = Transform3D(1.4981987, 0, -1.6951312, 0, 2.262315, 0, 1.6951312, 0, 1.4981987, 4.601535, 1.118268, -10.26146)
 
 [node name="casino_neon_sign" parent="CasinoBuilding4" unique_id=1924680547 instance=ExtResource("34_7jvnk")]
 transform = Transform3D(1.1049938, -0.003679577, 0.00043706317, -1.1394679e-08, -0.13033994, -1.097286, 0.0037054436, 1.0972799, -0.1303392, -2.2354307, 3.934948, 0.5090294)
 
 [node name="BlackjackTable" parent="CasinoBuilding4" unique_id=691174413 instance=ExtResource("18_pftod")]
-transform = Transform3D(0.52609444, 0, 0.85042614, 0, 1, 0, -0.85042614, 0, 0.52609444, -1.9080496, 0.94711614, -3.2421694)
+transform = Transform3D(0.52609444, 0, 0.85042614, 0, 1, 0, -0.85042614, 0, 0.52609444, -2.4061852, 0.94711614, -2.1262026)
+
+[node name="BlackjackTable2" parent="CasinoBuilding4" unique_id=160271713 instance=ExtResource("18_pftod")]
+transform = Transform3D(0.7111625, 0, 0.70302767, 0, 1, 0, -0.70302767, 0, 0.7111625, -3.9249172, 0.94711614, -3.6362257)
+
+[node name="BlackjackTable3" parent="CasinoBuilding4" unique_id=1485883776 instance=ExtResource("18_pftod")]
+transform = Transform3D(0.8900367, 0, 0.45588893, 0, 1, 0, -0.45588893, 0, 0.8900367, -7.4636226, 0.94711614, -7.904729)
+
+[node name="BlackjackTable4" parent="CasinoBuilding4" unique_id=1273066676 instance=ExtResource("18_pftod")]
+transform = Transform3D(0.8837383, 0, 0.4679815, 0, 1, 0, -0.4679815, 0, 0.8837383, -6.368429, 0.94711614, -5.6197767)
 
 [node name="Player" parent="." unique_id=37705661 node_paths=PackedStringArray("start_point") instance=ExtResource("2_k1whg")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1, -13.44236)
@@ -670,7 +902,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("5_hlxrk")
-quotesData = Array[ExtResource("6_wytah")]([SubResource("Resource_wytah"), SubResource("Resource_b102q"), SubResource("Resource_06ef1"), SubResource("Resource_dpbhl"), SubResource("Resource_n2p7l"), SubResource("Resource_yt7c5"), SubResource("Resource_cvnsp"), SubResource("Resource_0ql52"), SubResource("Resource_kbi8e"), SubResource("Resource_tgfwc"), SubResource("Resource_almnm"), SubResource("Resource_exai8")])
+quotesData = Array[ExtResource("6_wytah")]([SubResource("Resource_wytah"), SubResource("Resource_b102q"), SubResource("Resource_06ef1"), SubResource("Resource_dpbhl"), SubResource("Resource_n2p7l"), SubResource("Resource_yt7c5"), SubResource("Resource_cvnsp"), SubResource("Resource_0ql52"), SubResource("Resource_kbi8e"), SubResource("Resource_tgfwc"), SubResource("Resource_almnm"), SubResource("Resource_exai8"), SubResource("Resource_msrhy"), SubResource("Resource_pjg2s"), SubResource("Resource_s4684")])
 quoteLabel = NodePath("QuoteLabel")
 authorLabel = NodePath("RichTextLabel")
 pressKeyToContinueLabel = NodePath("QuoteLabel2")
@@ -834,9 +1066,6 @@ transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 0, 0
 [node name="BuildingWall_2m" parent="." unique_id=629701453 instance=ExtResource("4_dpbhl")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15, 1, -15)
 
-[node name="BuildingWall_2m3" parent="." unique_id=1060485954 instance=ExtResource("4_dpbhl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -30)
-
 [node name="Street_Lamp" parent="." unique_id=2052376732 instance=ExtResource("19_1r8y1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, -3)
 
@@ -888,8 +1117,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 1, 5)
 [node name="Building_Addon_Banner_Pink2" parent="." unique_id=991975243 instance=ExtResource("20_cmwhy")]
 transform = Transform3D(0.7071067, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, 0.7071067, 21, 7, -7)
 
-[node name="Building_Addon_Banner_Pink3" parent="." unique_id=1784788829 instance=ExtResource("21_yt7c5")]
-transform = Transform3D(0.7071066, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071066, 5, 5, -33)
+[node name="Building_Addon_Banner_Bank" parent="." unique_id=1172847976 instance=ExtResource("30_kgbwo")]
+transform = Transform3D(0.70710665, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.70710665, 5, 5, -33)
 
 [node name="SnowParticles" type="GPUParticles3D" parent="." unique_id=2057006199]
 transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 0, 15, -15)
@@ -986,3 +1215,74 @@ transform = Transform3D(0.28284273, 0, 0.28284273, 0, 0.4, 0, -0.28284273, 0, 0.
 
 [node name="secret" parent="." unique_id=1371825207 instance=ExtResource("36_cedgx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.840211, 516.81885)
+
+[node name="EvilEyes" parent="." unique_id=793261256 instance=ExtResource("37_4ewx1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.624123, 3.119773, 4.351646)
+
+[node name="EvilEyes2" parent="." unique_id=614805288 instance=ExtResource("37_4ewx1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.314404, 3.119773, 8.916128)
+
+[node name="EvilEyes3" parent="." unique_id=1037453191 instance=ExtResource("37_4ewx1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.166416, 3.119773, 16.702595)
+
+[node name="EvilEyes4" parent="." unique_id=1398034842 instance=ExtResource("37_4ewx1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.58514, 3.119773, 13.614857)
+
+[node name="EvilEyes5" parent="." unique_id=1576045831 instance=ExtResource("37_4ewx1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.163364, 3.119773, 7.707881)
+
+[node name="EvilEyes6" parent="." unique_id=1369099079 instance=ExtResource("37_4ewx1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.653849, 3.119773, 15.3601)
+
+[node name="EvilEyes7" parent="." unique_id=1621914568 instance=ExtResource("37_4ewx1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.95512, 3.119773, -34.04368)
+
+[node name="EvilEyes8" parent="." unique_id=1872937053 instance=ExtResource("37_4ewx1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.686619, 3.119773, -40.353397)
+
+[node name="EvilEyes9" parent="." unique_id=782646890 instance=ExtResource("37_4ewx1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.524883, 3.119773, -44.78363)
+
+[node name="EvilEyes10" parent="." unique_id=993521209 instance=ExtResource("37_4ewx1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.05659, 3.119773, -42.76989)
+
+[node name="EvilEyes11" parent="." unique_id=673251058 instance=ExtResource("37_4ewx1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.555426, 3.119773, -39.5479)
+
+[node name="EvilEyes12" parent="." unique_id=388153170 instance=ExtResource("37_4ewx1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.9994, 3.119773, -37.399914)
+
+[node name="Police" type="Node3D" parent="." unique_id=521175066]
+
+[node name="PoliceSpawn" parent="Police" unique_id=1672339046 instance=ExtResource("39_pjg2s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.58704, 3.5200949, -28.950998)
+
+[node name="PoliceSpawn2" parent="Police" unique_id=1891358825 instance=ExtResource("39_pjg2s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.884258, 3.5200949, -27.659801)
+
+[node name="PoliceSpawn3" parent="Police" unique_id=1317278420 instance=ExtResource("39_pjg2s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.585243, 3.5200949, -28.628199)
+
+[node name="PoliceSpawn4" parent="Police" unique_id=310308567 instance=ExtResource("39_pjg2s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.236866, 3.5200949, -27.121803)
+
+[node name="PoliceSpawn5" parent="Police" unique_id=19128559 instance=ExtResource("39_pjg2s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.585243, 3.5200949, -1.0826988)
+
+[node name="PoliceSpawn6" parent="Police" unique_id=1348953727 instance=ExtResource("39_pjg2s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.882469, 3.5200949, -1.2978973)
+
+[node name="PoliceSpawn7" parent="Police" unique_id=995064316 instance=ExtResource("39_pjg2s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.479439, 3.5200949, -2.2662907)
+
+[node name="PoliceSpawn8" parent="Police" unique_id=2058739429 instance=ExtResource("39_pjg2s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.080643, 3.5200949, 2.037691)
+
+[node name="PoliceSpawn9" parent="Police" unique_id=717719994 instance=ExtResource("39_pjg2s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8884888, 3.5200949, -15.501041)
+
+[node name="PoliceSpawn10" parent="Police" unique_id=2028485741 instance=ExtResource("39_pjg2s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23011017, 3.5200949, -16.684635)
+
+[node name="PoliceSpawn11" parent="Police" unique_id=241578373 instance=ExtResource("39_pjg2s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.276283, 3.5200949, -12.165453)

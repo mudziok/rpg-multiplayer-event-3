@@ -24,6 +24,12 @@ ScreenEffects="*res://Scenes/screen_effects.tscn"
 SettingsMenu="*res://UI/settings_menu.tscn"
 SnowballManager="*uid://kccdb3pd4uej"
 
+[global_group]
+
+player=""
+police_spawn=""
+policeman=""
+
 [input]
 
 right={

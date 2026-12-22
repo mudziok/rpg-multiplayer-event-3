@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cbipb000hft8n"]
+
+[ext_resource type="Texture2D" uid="uid://dym2bx552ckjv" path="res://Assets/EvilEyes/evileyes.png" id="1_3y0s2"]
+
+[node name="EvilEyes" type="Sprite3D" unique_id=793261256]
+billboard = 1
+texture = ExtResource("1_3y0s2")

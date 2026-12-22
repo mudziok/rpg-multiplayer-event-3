@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://dyclrtppq5rho"]
+
+[ext_resource type="Material" uid="uid://c68ujp6vvfrf3" path="res://Assets/BuildingMaterials/building_grey_metal.tres" id="1_xabov"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_lrk4t"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yhv6d"]
+
+[node name="Building_Addon_Banner_Bank" type="StaticBody3D" unique_id=1172847976]
+transform = Transform3D(0.7071066, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071066, 0, 0, 0)
+
+[node name="Mesh1" type="MeshInstance3D" parent="." unique_id=212199700]
+transform = Transform3D(-2.1316282e-14, -1.1920929e-07, 0.20000005, 5, -4.371139e-08, 0, 2.1855698e-07, 1.0000001, 2.2351742e-08, 4.7683716e-07, 2.5, 1.4142137)
+material_override = ExtResource("1_xabov")
+mesh = SubResource("BoxMesh_lrk4t")
+
+[node name="Mesh2" type="MeshInstance3D" parent="." unique_id=1546168187]
+transform = Transform3D(-6.661338e-16, -1.1920929e-07, 0.15000002, 0.15, -4.371139e-08, 0, 6.55671e-09, 1.0000001, 1.4901161e-08, 4.7683716e-07, 4.5, 0.7071068)
+material_override = ExtResource("1_xabov")
+mesh = SubResource("BoxMesh_lrk4t")
+
+[node name="Mesh3" type="MeshInstance3D" parent="." unique_id=2055834232]
+transform = Transform3D(-6.661338e-16, -1.1920929e-07, 0.15000002, 0.15, -4.371139e-08, 0, 6.55671e-09, 1.0000001, 1.4901161e-08, 4.7683716e-07, 2.5, 0.7071068)
+material_override = ExtResource("1_xabov")
+mesh = SubResource("BoxMesh_lrk4t")
+
+[node name="Mesh4" type="MeshInstance3D" parent="." unique_id=2079988058]
+transform = Transform3D(-6.661338e-16, -1.1920929e-07, 0.15000002, 0.15, -4.371139e-08, 0, 6.55671e-09, 1.0000001, 1.4901161e-08, 4.7683716e-07, 0.5, 0.7071068)
+material_override = ExtResource("1_xabov")
+mesh = SubResource("BoxMesh_lrk4t")
+
+[node name="Collision1" type="CollisionShape3D" parent="." unique_id=48632373]
+transform = Transform3D(-2.1316282e-14, -1.1920929e-07, 0.20000008, 5, -4.3711385e-08, -3.2567522e-16, 2.1855703e-07, 1.0000001, 2.2351742e-08, 1.4305115e-06, 2.5, 1.4142137)
+shape = SubResource("BoxShape3D_yhv6d")
+
+[node name="Collision2" type="CollisionShape3D" parent="." unique_id=48501506]
+transform = Transform3D(-4.440892e-16, -1.1920929e-07, 0.15000004, 0.15, -4.371139e-08, 0, 6.5567103e-09, 1.0000001, 7.450581e-09, 9.536743e-07, 4.5, 0.7071068)
+shape = SubResource("BoxShape3D_yhv6d")
+
+[node name="Collision3" type="CollisionShape3D" parent="." unique_id=511271610]
+transform = Transform3D(-4.440892e-16, -1.1920929e-07, 0.15000004, 0.15, -4.371139e-08, 0, 6.5567103e-09, 1.0000001, 7.450581e-09, 9.536743e-07, 2.5, 0.7071068)
+shape = SubResource("BoxShape3D_yhv6d")
+
+[node name="Collision4" type="CollisionShape3D" parent="." unique_id=1587069711]
+transform = Transform3D(-8.881784e-16, -1.1920929e-07, 0.15000004, 0.15, -4.371139e-08, 0, 6.5567107e-09, 1.0000001, 7.450581e-09, 1.4305115e-06, 0.5, 0.7071068)
+shape = SubResource("BoxShape3D_yhv6d")
+
+[node name="Text1" type="Label3D" parent="." unique_id=203397640]
+transform = Transform3D(1.1920929e-07, 1.6858743e-07, 1.0000002, -2.2637959e-08, 1, -1.1920929e-07, -1.0000001, -4.2146844e-08, 5.9604645e-08, 0.10578585, 4.522271, 1.4192138)
+modulate = Color(0, 1, 0.1764706, 1)
+text = "B
+"
+font_size = 160
+outline_size = 80
+
+[node name="Text2" type="Label3D" parent="." unique_id=770309298]
+transform = Transform3D(1.1920929e-07, 1.6858743e-07, 1.0000002, -2.2637959e-08, 1, -1.1920929e-07, -1.0000001, -4.2146844e-08, 5.9604645e-08, 0.10578585, 3.7277002, 1.4192135)
+modulate = Color(0, 1, 0.1764706, 1)
+text = "A
+"
+font_size = 160
+outline_size = 80
+
+[node name="Text3" type="Label3D" parent="." unique_id=889619195]
+transform = Transform3D(1.1920929e-07, 1.6858743e-07, 1.0000002, -2.2637959e-08, 1, -1.1920929e-07, -1.0000001, -4.2146844e-08, 5.9604645e-08, 0.10578537, 2.9353132, 1.4192135)
+modulate = Color(0, 1, 0.1764706, 1)
+text = "N"
+font_size = 160
+outline_size = 80
+
+[node name="Text4" type="Label3D" parent="." unique_id=2088252401]
+transform = Transform3D(1.1920929e-07, 1.6858743e-07, 1.0000002, -2.2637959e-08, 1, -1.1920929e-07, -1.0000001, -4.2146844e-08, 5.9604645e-08, 0.10578537, 2.121335, 1.4192135)
+modulate = Color(0, 1, 0.1764706, 1)
+text = "N"
+font_size = 160
+outline_size = 80
+
+[node name="Text5" type="Label3D" parent="." unique_id=446342314]
+transform = Transform3D(1.1920929e-07, 1.6858743e-07, 1.0000002, -2.2637959e-08, 1, -1.1920929e-07, -1.0000001, -4.2146844e-08, 5.9604645e-08, 0.10578537, 1.3304543, 1.4192135)
+modulate = Color(0, 1, 0.1764706, 1)
+text = "E"
+font_size = 160
+outline_size = 80
+
+[node name="Text6" type="Label3D" parent="." unique_id=316497144]
+transform = Transform3D(1.1920929e-07, 1.6858743e-07, 1.0000002, -2.2637959e-08, 1, -1.1920929e-07, -1.0000001, -4.2146844e-08, 5.9604645e-08, 0.10578537, 0.53215075, 1.4192135)
+modulate = Color(0, 1, 0.1764706, 1)
+text = "R"
+font_size = 160
+outline_size = 80
+
+[node name="Text7" type="Label3D" parent="." unique_id=520344384]
+transform = Transform3D(-2.0861626e-07, 1.6858743e-07, -1.0000004, 6.165574e-08, 1, 2.1796554e-07, 1.0000001, -4.214685e-08, -1.7881393e-07, -0.10611248, 4.522271, 1.4192135)
+modulate = Color(0, 1, 0.1764706, 1)
+text = "$"
+font_size = 160
+outline_size = 80
+
+[node name="Text8" type="Label3D" parent="." unique_id=714682321]
+transform = Transform3D(-2.0861626e-07, 1.6858743e-07, -1.0000004, 6.165574e-08, 1, 2.1796554e-07, 1.0000001, -4.214685e-08, -1.7881393e-07, -0.10611248, 3.7277002, 1.4192135)
+modulate = Color(0, 1, 0.1764706, 1)
+text = "B"
+font_size = 160
+outline_size = 80
+
+[node name="Text9" type="Label3D" parent="." unique_id=629037107]
+transform = Transform3D(-2.0861626e-07, 1.6858743e-07, -1.0000004, 6.165574e-08, 1, 2.1796554e-07, 1.0000001, -4.214685e-08, -1.7881393e-07, -0.10611296, 2.9353132, 1.4192135)
+modulate = Color(0, 1, 0.1764706, 1)
+text = "A"
+font_size = 160
+outline_size = 80
+
+[node name="Text10" type="Label3D" parent="." unique_id=1921751416]
+transform = Transform3D(-2.0861626e-07, 1.6858743e-07, -1.0000004, 6.165574e-08, 1, 2.1796554e-07, 1.0000001, -4.214685e-08, -1.7881393e-07, -0.10611296, 2.121335, 1.4192135)
+modulate = Color(0, 1, 0.1764706, 1)
+text = "N"
+font_size = 160
+outline_size = 80
+
+[node name="Text11" type="Label3D" parent="." unique_id=1556505922]
+transform = Transform3D(-2.0861626e-07, 1.6858743e-07, -1.0000004, 6.165574e-08, 1, 2.1796554e-07, 1.0000001, -4.214685e-08, -1.7881393e-07, -0.10611296, 1.3304543, 1.4192135)
+modulate = Color(0, 1, 0.1764706, 1)
+text = "K"
+font_size = 160
+outline_size = 80
+
+[node name="Text12" type="Label3D" parent="." unique_id=1493689934]
+transform = Transform3D(-2.0861626e-07, 1.6858743e-07, -1.0000004, 6.165574e-08, 1, 2.1796554e-07, 1.0000001, -4.214685e-08, -1.7881393e-07, -0.10611296, 0.53215075, 1.4192133)
+modulate = Color(0, 1, 0.1764706, 1)
+text = "$"
+font_size = 160
+outline_size = 80
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=857685433]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0.15, 1.5, 1.414)
+light_color = Color(0, 0.8745098, 0.4117647, 1)
+light_energy = 5.0
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=899644336]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0.15, 3.5, 1.414)
+light_color = Color(0, 0.8745098, 0.4117647, 1)
+light_energy = 5.0
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="." unique_id=618610835]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -0.15, 1.5, 1.414)
+light_color = Color(0, 0.8745098, 0.4117647, 1)
+light_energy = 5.0
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="." unique_id=833939276]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -0.15, 3.5, 1.414)
+light_color = Color(0, 0.8745098, 0.4117647, 1)
+light_energy = 5.0

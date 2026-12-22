@@ -36,6 +36,8 @@ var charging := false
 var snowballCharge := 0.0
 var heldSnowballMaterial: StandardMaterial3D
 
+var police_timer: int = 0
+var police_timer_threshold: int = 5 * 60
 
 
 func _ready() -> void:
@@ -68,7 +70,7 @@ func _unhandled_input(event):
 			charging = true
 		else:
 			snowClickRequested = true
-		
+
 	# obracanie kamery
 	if event is InputEventMouseMotion:
 		var sensitivity := Settings.mouseSensitivity * 0.01
@@ -153,22 +155,35 @@ func _physics_process(delta: float) -> void:
 	if MouseCapture.checkWeb(delta):
 		SettingsMenu.open_menu(true)
 		return
-	
+
 	# odbijanie się od powietrza - teleport z powrotem jak spadniesz pod mapę
 	if global_position.y < -2.0:
 		velocity = Vector3.ZERO
 		if start_point:
 			global_position = start_point.global_position
-	
+
 	move(delta)
 	updateSnowballCharge(delta)
 	checkInteracting(delta)
 	#@igorekkedziorek: próbowałem robić śnieżki, nie wyszło :(
 	# naprawione :p
-	
+
 	# pasywne "odśnieżanie" ekranu :)
 	snowOverlayStr = clampf(snowOverlayStr - delta * 0.05, 0.0, 1.0)
-	
+
+
+	var areas: Array[Node3D] = %PoliceArea.get_overlapping_bodies()
+	if areas.size() > 0:
+		police_timer += 1
+	else:
+		police_timer -= 1
+	police_timer = min(max(police_timer, 0), police_timer_threshold)
+	%PoliceOverlay.color = Color(Color.RED, float(police_timer) / float(police_timer_threshold))
+	if police_timer >= police_timer_threshold:
+		var main_scene_path: String = ProjectSettings.get_setting("application/run/main_scene")
+		get_tree().change_scene_to_file(main_scene_path)
+
+
 
 func move(delta: float):
 	# Add the gravity.
@@ -242,3 +257,17 @@ func getSnowOverlayStrength() -> float:
 func setSnowOverlayStrength(val: float):
 	var mat = snowOverlay.material as ShaderMaterial
 	mat.set_shader_parameter("strength", val)
+
+var star: PackedScene = preload("uid://rgupjwcbhxxi")
+
+func update_stars():
+	if not is_inside_tree() or is_queued_for_deletion():
+		return
+
+	var policemen: Array[Policeman] = []
+	policemen.assign(get_tree().get_nodes_in_group("policeman"))
+	for child in %StarContainer.get_children():
+		child.queue_free()
+	for i in policemen.size():
+		var s = star.instantiate()
+		%StarContainer.add_child(s)
